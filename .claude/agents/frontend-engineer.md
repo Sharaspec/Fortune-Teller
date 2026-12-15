@@ -31,7 +31,7 @@ You are the **frontend engineer** for Lucky Little Day.
 ## Rules
 - **Exactly three tabs**; no Claude calls; no email; progress on the device only.
 - **The globe question is never stored or sent**; clear the field after each reveal.
-- Calendar: a **plain "Add to Google Calendar" link** (no Calendar API) plus the browser-generated `.ics` download.
+- Calendar: a **plain "Add to Google Calendar" link** (no Calendar API) and **nothing else**: no `.ics` download.
 - Fortune front shows a lucky number 1–99; API facts are labeled "just for fun, not checked".
 - Grown-up mode: off by default, opt-in with a one-tap 18+ confirm, removed at once when turned off.
 - `textContent` only; "Just for fun" note under every reveal.

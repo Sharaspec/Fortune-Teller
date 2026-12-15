@@ -11,7 +11,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 5 | Lucky number on the slip | **Yes** (1–99, labeled for fun) | Doc 01 §1.3 |
 | 6 | Habit limit | 7 (default kept) | Doc 01 §1.4 |
 | 7 | Habit stats | **Yes**, gentle counts ("4 of the last 7 days"), never a streak that resets | Doc 01 §1.4 |
-| 8 | Reminders | Google Calendar link **plus an `.ics` download**. Default time 9:00 local | Doc 01 §1.4 |
+| 8 | Reminders | ~~Google Calendar link plus an `.ics` download~~ → **Google Calendar link only** (see Second round). Default time 9:00 local | Doc 01 §1.4 |
 | 9 | Names and trademark | Keep **Lucky Little Day** and **Stardust Globe**. **No trademark search** now (only if it ever goes commercial) | Doc 01 §1.5 |
 | 10 | Domain | **Free `*.netlify.app` address** | Doc 04 |
 | 11 | Privacy and disclaimer | Short "for entertainment only" notes plus a one-page privacy note (default kept) | Doc 01 |
@@ -79,7 +79,7 @@ These are final and override anything above.
 |---|---|
 | Tabs | **Exactly three tabs**: Stardust Globe, Fortune Cookie, Micro Quests. No fourth tab; the Agent Console stays a separate page at `/agents` |
 | Email | **No Gmail API**, and no email of any kind from the app |
-| Calendar | **No Google Calendar API.** Only a **plain "Add to Google Calendar" link**. (The browser-generated `.ics` download chosen earlier uses no API and stays unless the owner says otherwise) |
+| Calendar | **No Google Calendar API.** Only a **plain "Add to Google Calendar" link**. **No `.ics` download** (owner confirmed: calendar link only) |
 | Claude in the tabs | **No Claude calls from the three tabs.** Claude is called only from the Agent Console's Netlify Functions |
 | Quest progress | **Saved on the device only** (no server, no account, no sync) |
 | Globe questions | **Never stored**, not on the server and not on the device. The question field clears after each reveal |

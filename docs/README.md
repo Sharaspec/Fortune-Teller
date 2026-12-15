@@ -21,7 +21,7 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 
 ## Key decisions at a glance
 
-Owner choices: filtered and labeled facts; family mode plus an opt-in grown-up mode; cozy pastel look; English only; lucky number, `.ics` download and gentle habit stats; Approve commits straight to `main`; exactly three tabs; no Gmail or Calendar API (plain calendar link); globe questions never stored; agents may edit content, docs and UI; $5/day budget; Opus 5.5 default; `personality:` field; password-only admin login; fine-grained token; 15-minute jobs; Netlify Free on `*.netlify.app`. Details in [08-decisions.md](08-decisions.md).
+Owner choices: filtered and labeled facts; family mode plus an opt-in grown-up mode; cozy pastel look; English only; lucky number and gentle habit stats; calendar link only (no `.ics`); Approve commits straight to `main`; exactly three tabs; no Gmail or Calendar API (plain calendar link); globe questions never stored; agents may edit content, docs and UI; $5/day budget; Opus 5.5 default; `personality:` field; password-only admin login; fine-grained token; 15-minute jobs; Netlify Free on `*.netlify.app`. Details in [08-decisions.md](08-decisions.md).
 
 1. **The public tabs never call Claude, need no account and send no email.** All progress stays on the device (`localStorage`, per-local-date keys).
 2. **Entertainment only.** A disclaimer appears on every reveal and on the About screen. Globe answers and fortunes are **our own original lists**, with nothing from the Magic 8 Ball (name, look or stock answers).

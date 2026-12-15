@@ -27,7 +27,7 @@ This roster has **12 required agents** (exact names as given) and **1 added agen
 | 13 | `frontend-engineer` | — | Builds the three tabs in TypeScript: screens, animations, on-device storage, sharing and the calendar link. | **Added** |
 
 ### Why `frontend-engineer` is added
-No required role implements the app's screens. The designers specify them; `pwa-mobile-engineer` owns install, offline and the shake sensor; `free-api-integrator` owns data. Someone must build the tab UIs, the glitter canvas, the cookie flip, the Micro Quests lists, Done/Skip/Undo, habit dates, sharing and the `.ics` and Calendar links. That is a full-time engineering role.
+No required role implements the app's screens. The designers specify them; `pwa-mobile-engineer` owns install, offline and the shake sensor; `free-api-integrator` owns data. Someone must build the tab UIs, the glitter canvas, the cookie flip, the Micro Quests lists, Done/Skip/Undo, habit dates, sharing and the Google Calendar link. That is a full-time engineering role.
 
 ### Considered and *not* added (covered by shared skills instead)
 | Candidate | Why not needed | Covered by |

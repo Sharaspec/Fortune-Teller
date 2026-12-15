@@ -107,7 +107,7 @@ https://calendar.google.com/calendar/render?action=TEMPLATE
 - Use **local time without `Z`** plus `ctz=` set from `Intl.DateTimeFormat().resolvedOptions().timeZone`, so "9:00" means 9:00 where the user lives.
 - Let the user pick the time (default 9:00) before building the link.
 - `recur=RRULE:…` is widely used and documented by third parties ([UMich guide](https://teamdynamix.umich.edu/TDClient/210/DepressionCenter/KB/Article/13454/How-to-Create-Add-to-Calendar-Links), [Calen guide](https://www.calen.events/blog/add-to-calendar-link-guide)), but **Google does not officially document it**. Test it on a real account before launch. If it stops working, the link still creates a one-time event that the user can set to repeat.
-- Also offer a downloadable `.ics` file (generated in the browser, `RRULE:FREQ=DAILY`) for Apple Calendar and Outlook users (owner decision).
+- **No `.ics` download** (owner decision, final): the Google Calendar link is the only reminder option.
 
 ### Random quick quests
 - Source: Bored API (via our Netlify Function, see [02-apis.md](02-apis.md)), **filtered to things that really take minutes**:
