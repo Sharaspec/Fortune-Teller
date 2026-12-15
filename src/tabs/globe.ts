@@ -1,13 +1,12 @@
 /**
  * Stardust Globe: ask, shake (phone or the Shake button), stardust swirls inside the dome, settles,
- * then the answer and a piece of advice fade in on a frosted disc inside the globe.
+ * then the globe's answer fades in on a glass disc inside the dome. Answers only, no extra advice line (owner).
  * The question is never stored or sent: it is read, then the field is cleared.
  */
 import answers from "../content/globe-answers.json";
 import grownAnswers from "../content/globe-answers-grownup.json";
 import { $, announce, sleep } from "../lib/dom.ts";
 import { pickFresh } from "../lib/random.ts";
-import { getAdvice } from "../lib/api/advice.ts";
 import { getSettings, reducedMotion } from "../lib/settings.ts";
 
 const MAX_PARTICLES = 110;
@@ -106,16 +105,11 @@ export class Stardust {
   }
 }
 
-/** Shrink text to fit the disc; if advice is still too long, clamp it and show it in full under the globe. */
-export function fitDisc(disc: HTMLElement, advice: HTMLElement, more: HTMLElement, fullAdvice: string): void {
-  advice.classList.remove("clamped"); more.hidden = true;
+/** Shrink the answer a little if it would not fit the disc. */
+export function fitDisc(disc: HTMLElement): void {
   let fit = 1;
   disc.style.setProperty("--fit", "1");
   while (disc.scrollHeight > disc.clientHeight + 1 && fit > 0.74) { fit -= 0.04; disc.style.setProperty("--fit", fit.toFixed(2)); }
-  if (disc.scrollHeight > disc.clientHeight + 1) {
-    advice.classList.add("clamped");
-    more.textContent = `Advice: ${fullAdvice}`; more.hidden = false;
-  }
 }
 
 export function initGlobe(opts: { onShakeRegister: (fn: () => void) => void }): void {
@@ -123,7 +117,7 @@ export function initGlobe(opts: { onShakeRegister: (fn: () => void) => void }): 
   const input = $<HTMLInputElement>("#globe-question");
   const button = $<HTMLButtonElement>("#globe-shake");
   const globe = $("#snowglobe");
-  const disc = $("#globe-disc"), ans = $("#globe-answer"), adv = $("#globe-advice"), more = $("#globe-more");
+  const disc = $("#globe-disc"), ans = $("#globe-answer");
   const live = $("#globe-live");
   const dust = new Stardust($<HTMLCanvasElement>("#globe-canvas"));
   let busy = false;
@@ -132,7 +126,6 @@ export function initGlobe(opts: { onShakeRegister: (fn: () => void) => void }): 
     if (busy) return;
     busy = true; button.disabled = true; globe.setAttribute("aria-busy", "true");
     input.value = ""; // the question is never kept, not even in memory after this point
-    const advicePromise = getAdvice();
     const list = getSettings().grownUp ? [...answers, ...grownAnswers] : answers;
     const answer = pickFresh(list, "globe");
     disc.classList.remove("show");
@@ -144,13 +137,11 @@ export function initGlobe(opts: { onShakeRegister: (fn: () => void) => void }): 
       await dust.play();
       globe.classList.remove("wobble");
     }
-    const advice = await advicePromise;
     ans.textContent = answer.text;
-    adv.textContent = advice.text;
     disc.hidden = false;
-    fitDisc(disc, adv, more, advice.text);
+    fitDisc(disc);
     requestAnimationFrame(() => disc.classList.add("show"));
-    announce(live, `The globe says: ${answer.text} Advice: ${advice.text}`);
+    announce(live, `The globe says: ${answer.text}`);
     globe.removeAttribute("aria-busy");
     busy = false; button.disabled = false;
   }

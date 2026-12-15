@@ -126,6 +126,8 @@ Final; overrides the pastel look (decision 3 and its palette section) and the Th
 | Human feel | Fewer stock icons, no emoji. A warm serif display font (Fraunces, OFL, self-hosted) for titles; whimsical tab titles with an italic line above and a hand-drawn squiggle |
 | Logo and icon | The header logo is **sparkles** (matching "Small sparkles for your day"). The app icon is a **fortune cookie** under two sparkles |
 | Snow globe | Kept and loved; now a moonlit night scene inside the glass, with the answer on a dark glass disc and warm glitter |
+| Globe answers | The globe shows **only its own answer**, no advice line under it. The Advice Slip advice moved to **Micro Quests** as "A little advice" (with an "Another one" button), next to "Today's motivation" (the renamed daily tip) |
+| Layout on big screens | Laptops and desktops use the whole width; phones stay one column. Today's motivation, My list and Daily habits are paper notes |
 | Fortune cookie | Redrawn as a **folded crescent** (no two round lobes); it still cracks into two halves and the slip slides out |
 
 ## Findings that affect decisions (2026-12-15)

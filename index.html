@@ -103,7 +103,6 @@
           <canvas id="globe-canvas" class="globe-canvas" aria-hidden="true"></canvas>
           <div id="globe-disc" class="globe-disc" hidden>
             <p id="globe-answer" class="globe-answer"></p>
-            <p id="globe-advice" class="globe-advice"></p>
           </div>
           <svg class="globe-front" viewBox="0 0 300 360" aria-hidden="true">
             <defs>
@@ -128,7 +127,6 @@
             <text x="150" y="316" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#3B2A4A" letter-spacing=".4">Stardust Globe</text>
           </svg>
         </div>
-        <p id="globe-more" class="globe-more" hidden></p>
         <p class="disclaimer">For entertainment only. The globe's answers are made up for fun.</p>
       </div>
       <p id="globe-sr" class="visually-hidden">A clear snow globe with a tiny moonlit village inside and a wooden base.</p>
@@ -211,13 +209,19 @@
       <div class="tab-head"><p class="tab-kicker">tiny things for slow mornings</p><h1 id="h-quests" class="tab-title" tabindex="-1">Micro Quests</h1></div>
       <p class="tab-intro">Small, doable things. Do one, skip one, no pressure.</p>
       <section class="card tip-card" aria-labelledby="h-tip">
-        <h2 id="h-tip" class="card-kicker">Today's tip</h2>
+        <h2 id="h-tip" class="card-kicker">Today's motivation</h2>
         <p id="tip-text" class="tip-text"></p>
         <a id="tip-calendar" class="btn btn-link-cal" href="https://calendar.google.com/" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           Add to Google Calendar
         </a>
         <p class="hint">Opens Google Calendar in a new tab with a 9:00 reminder for today.</p>
+      </section>
+
+      <section class="card advice-card" aria-labelledby="h-advice">
+        <div class="row-between"><h2 id="h-advice">A little advice</h2><button id="advice-new" class="btn btn-small" type="button">Another one</button></div>
+        <p id="advice-text" class="advice-text" aria-live="polite"></p>
+        <p class="hint">A random bit of advice from around the web. Just for fun.</p>
       </section>
 
       <section class="card" aria-labelledby="h-quick">

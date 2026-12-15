@@ -61,6 +61,7 @@ describe("API parsers and filters", () => {
     expect(parseSlip({ slip: { id: 2, advice: "The higher up you are in a company, the more likely it is that your boss is a psychopath." } })).toBeNull();
     expect(parseSlip({ slip: { id: 3, advice: "Don't be an idiot about it." } })).toBeNull();
     expect(parseSlip({ slip: { id: 4, advice: "Assume good intent from others." } })).toBe("Assume good intent from others.");
+    expect(parseSlip({ slip: { id: 5, advice: "You will always regret the round of Tequila." } })).toBeNull();
     expect(parseSlip({ message: { type: "error", text: "Advice slip not found." } })).toBeNull();
     expect(parseSlip("garbage")).toBeNull();
     expect(parseSlip({ slip: { id: 2, advice: "Never drink alcohol before noon." } })).toBeNull();

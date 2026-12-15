@@ -1,5 +1,6 @@
 /**
- * Micro Quests: today's tip (same all day) with a plain Google Calendar link, quick quests,
+ * Micro Quests: today's motivation (same all day) with a plain Google Calendar link, a little advice
+ * (Advice Slip, filtered, with a backup list), quick quests,
  * paste-your-own-list and daily habits. Done / Skip / Undo, saved on this device only.
  */
 import tips from "../content/tips.json";
@@ -9,6 +10,7 @@ import { pickForDate, shuffle } from "../lib/random.ts";
 import { googleCalendarLink } from "../lib/calendar.ts";
 import { BACKUP_QUESTS, getQuestCatalogue, type Quest } from "../lib/api/quests.ts";
 import { parseList } from "../lib/todo.ts";
+import { getAdvice } from "../lib/api/advice.ts";
 import { MAX_HABITS, lastSevenDone, statLine, type DayLog, type Mark } from "../lib/habits.ts";
 import { showToast } from "../app/toast.ts";
 
@@ -21,11 +23,22 @@ export function initQuests(): void {
   const live = $("#quests-live");
   let today = localDate();
 
-  // --- Today's tip ---
+  // --- A little advice (never empty: the backup list covers any API trouble) ---
+  const adviceText = $("#advice-text"), adviceBtn = $<HTMLButtonElement>("#advice-new");
+  async function loadAdvice(): Promise<void> {
+    adviceBtn.disabled = true;
+    const a = await getAdvice();
+    adviceText.textContent = a.text;
+    adviceBtn.disabled = false;
+  }
+  adviceBtn.addEventListener("click", () => void loadAdvice());
+  void loadAdvice();
+
+  // --- Today's motivation ---
   function renderTip(): void {
     const tip = pickForDate(tips, today);
     $("#tip-text").textContent = tip.text;
-    $<HTMLAnchorElement>("#tip-calendar").href = googleCalendarLink(`Lucky Little Day: ${tip.text}`, "Today's tip from Lucky Little Day. Small steps still count.", today);
+    $<HTMLAnchorElement>("#tip-calendar").href = googleCalendarLink(`Lucky Little Day: ${tip.text}`, "Today's motivation from Lucky Little Day. Small steps still count.", today);
   }
 
   // --- Quick quests ---

@@ -77,7 +77,7 @@ test.describe("Stardust Globe", () => {
     const disc = page.locator("#globe-disc");
     await expect(disc).toHaveClass(/show/, { timeout: 8000 });
     await expect(page.locator("#globe-answer")).not.toBeEmpty();
-    await expect(page.locator("#globe-advice")).toHaveText("Mock advice from the API: drink some water.");
+    await expect(page.locator("#globe-advice"), "no advice line under the answer").toHaveCount(0);
     const g = (await page.locator("#snowglobe").boundingBox())!, a = (await page.locator("#globe-answer").boundingBox())!, d = (await disc.boundingBox())!;
     // the dome is the top 66.7% of the globe box (the rest is the base)
     expect(a.x).toBeGreaterThanOrEqual(g.x); expect(a.x + a.width).toBeLessThanOrEqual(g.x + g.width);
@@ -170,6 +170,9 @@ test.describe("Micro Quests", () => {
     await mockApis(page);
     await page.goto("/#quests");
     await expect(page.locator("#tip-text")).not.toBeEmpty();
+    await expect(page.locator("#advice-text")).toHaveText("Mock advice from the API: drink some water.");
+    await page.getByRole("button", { name: "Another one" }).click();
+    await expect(page.locator("#advice-text")).not.toBeEmpty();
     const href = await page.getByRole("link", { name: "Add to Google Calendar" }).getAttribute("href");
     expect(href).toMatch(/^https:\/\/calendar\.google\.com\/calendar\/render\?action=TEMPLATE/);
     const quests = page.locator("#quest-list .item");
@@ -203,7 +206,9 @@ test.describe("resilience", () => {
       await page.goto("/#globe");
       await page.getByRole("button", { name: "Shake" }).click();
       await expect(page.locator("#globe-disc")).toHaveClass(/show/, { timeout: 12_000 });
-      await expect(page.locator("#globe-advice")).not.toBeEmpty();
+      await expect(page.locator("#globe-answer")).not.toBeEmpty();
+      await page.goto("/#quests");
+      await expect(page.locator("#advice-text")).not.toBeEmpty({ timeout: 8000 });
       await page.goto("/#cookie");
       await page.getByRole("button", { name: "Crack open the fortune cookie" }).click();
       await expect(page.locator("#slip")).toBeVisible({ timeout: 15_000 });
