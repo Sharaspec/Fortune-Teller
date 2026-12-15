@@ -19,5 +19,5 @@ push to main ──► Netlify continuous deployment
 - **Functions** only for Claude and GitHub (Agent Console) and the Bored proxy. No other server code without an ADR.
 - **Blobs:** quest cache, console transcripts, proposals, jobs, budget counters, audit log.
 - **Limits that shape design:** 60 s sync/streaming, 15 min background (202, 256 KB payload, retries), 6 MB buffered.
-- Every external call: timeout, validation, fallback. Every secret: Functions-scoped env only.
+- Every external call: timeout, validation, fallback. Every secret: server-side Netlify env vars only (Free plan: no Functions-only scope, so scan `dist/` for leaks).
 - Details: `docs/04-architecture.md`. Record changes as ADRs in `docs/adr/`.

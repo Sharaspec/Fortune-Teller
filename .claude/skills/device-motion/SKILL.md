@@ -16,7 +16,7 @@ if (typeof DME.requestPermission === "function") {
   // remember "denied" and never ask again; reveal on this same tap either way
 }
 ```
-- Use `accelerationIncludingGravity`. Count a jolt when the change in magnitude is > ~15 m/s²; trigger on **≥ 3 jolts within 800 ms**, then **1.5 s cooldown**. Ignore during a reveal.
+- Use `accelerationIncludingGravity`. Count a jolt when the change in the acceleration **vector** between samples (`hypot(Δx, Δy, Δz)`) is > ~15 m/s² (not the change in magnitude, which misses back-and-forth shakes); trigger on **≥ 3 jolts within 800 ms**, then **1.5 s cooldown**. Ignore during a reveal.
 - Listen only while the Globe tab **and** the page are visible; remove listeners otherwise.
 - **The "Shake or tap" button always works** (WCAG 2.5.4), plus tapping the globe and Enter/Space. Settings has a shake on/off switch.
 - Don't send a `Permissions-Policy` that blocks accelerometer or gyroscope.

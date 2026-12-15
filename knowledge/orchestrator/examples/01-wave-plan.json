@@ -1,0 +1,38 @@
+{
+  "_note": "Worked example: the first milestone (scaffold → working Stardust Globe), planned in waves. Checked by 02-check-wave-plan.ts.",
+  "goal": "A deployed Preview with the app shell and a working Stardust Globe (tap and shake), offline-capable, accessible.",
+  "waves": [
+    {
+      "name": "Wave 1: foundations (parallel)",
+      "steps": [
+        { "id": "scaffold", "agent": "netlify-engineer", "task": "Vite + TS scaffold, netlify.toml, _headers, CI with tests", "files": ["package.json", "netlify.toml", "public/_headers", "vite.config.ts", "tsconfig.json"], "dependsOn": [] },
+        { "id": "arch", "agent": "software-architect", "task": "ADR-0001 (Bored proxy), shared types for content and storage", "files": ["docs/adr/0001-bored-api-proxy.md", "src/types/content.ts"], "dependsOn": [] },
+        { "id": "flows", "agent": "ux-designer-apple-hig", "task": "Globe flow + accessibility spec", "files": ["docs/ux/globe.md"], "dependsOn": [] },
+        { "id": "copy", "agent": "content-writer", "task": "globe-answers.json (60+) and advice-backup.json (60+)", "files": ["src/content/globe-answers.json", "src/content/advice-backup.json"], "dependsOn": [] }
+      ]
+    },
+    {
+      "name": "Wave 2: design + data + shell (parallel)",
+      "steps": [
+        { "id": "visual", "agent": "ui-designer-apple-liquid-glass", "task": "Tokens, glass tab bar, globe dome and stardust", "files": ["src/styles/tokens.css", "src/styles/glass.css", "src/tabs/globe/globe.css"], "dependsOn": ["flows", "scaffold"] },
+        { "id": "advice", "agent": "free-api-integrator", "task": "Advice Slip client with timeout, filter and backup", "files": ["src/lib/api/adviceslip.ts", "tests/unit/adviceslip.test.ts"], "dependsOn": ["arch", "scaffold"] },
+        { "id": "shell", "agent": "frontend-engineer", "task": "App shell, three-tab bar, routing, storage wrapper", "files": ["index.html", "src/app/main.ts", "src/lib/storage/store.ts"], "dependsOn": ["arch", "scaffold", "flows"] },
+        { "id": "shake", "agent": "pwa-mobile-engineer", "task": "Shake detector + iOS permission helper", "files": ["src/lib/shake/detector.ts", "tests/unit/shake.test.ts"], "dependsOn": ["scaffold"] }
+      ]
+    },
+    {
+      "name": "Wave 3: the Globe tab",
+      "steps": [
+        { "id": "globe", "agent": "frontend-engineer", "task": "Globe tab: reveal, live region, question never stored", "files": ["src/tabs/globe/globe.ts"], "dependsOn": ["visual", "advice", "shell", "shake", "copy"] },
+        { "id": "pwa", "agent": "pwa-mobile-engineer", "task": "Manifest, service worker, iOS install hint", "files": ["public/manifest.webmanifest", "src/sw.ts", "src/lib/install/hint.ts"], "dependsOn": ["shell"] }
+      ]
+    },
+    {
+      "name": "Wave 4: prove it",
+      "steps": [
+        { "id": "tests", "agent": "qa-engineer", "task": "e2e on iPhone/Pixel, offline, axe, reduced motion", "files": ["tests/e2e/globe.spec.ts", "playwright.config.ts"], "dependsOn": ["globe", "pwa"] },
+        { "id": "review", "agent": "security-engineer", "task": "Review headers/CSP, SW caching, text rendering", "files": ["docs/security/review-globe.md"], "dependsOn": ["globe", "pwa", "scaffold"] }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+# Example netlify.toml for Lucky Little Day (Netlify Free plan).
+# Checked by 02-check-headers-and-toml.py.
+# Secrets are NOT set here: variables in netlify.toml are stored in the repo and are
+# not available to Functions. Set ANTHROPIC_API_KEY / GITHUB_TOKEN in the Netlify UI.
+
+[build]
+  command = "npm run build && node scripts/scan-dist-for-secrets.ts"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["netlify/functions/_generated/agents.json"]
+
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://api.adviceslip.com https://uselessfacts.jsph.pl; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

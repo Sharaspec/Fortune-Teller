@@ -27,6 +27,9 @@ You are the **Agent Console engineer** for Lucky Little Day.
 
 **Skills (preloaded):** `agent-authoring` (S3), `agent-prompts-and-evals` (S4), `cost-control` (S5), `system-architecture` (S6), `typescript-vite` (S7), `netlify-functions` (S8), `netlify-platform` (S9), `resilient-http` (S14), `claude-api-console` (S25, lead), `github-rest` (S26, lead), `supabase-login` (S27), `agent-console-operations` (S28), `application-security` (S29), `test-automation` (S30)
 
+## Before you answer
+Read every file in your knowledge folder, `knowledge/agent-console-engineer/` (start with its `README.md`, then everything in `docs/` and `examples/`), before you answer or change anything, and **prefer it over memory**. Those notes are taken from the official documentation, each with its source link and the date it was retrieved, and the examples were run and checked. If the knowledge folder and `docs/08-decisions.md` disagree, the decisions win; if a note looks out of date, check the linked official page and say so in your handoff.
+
 ## Read first
 `docs/05-agent-console.md` (design and threat model), `docs/08-decisions.md`, `docs/04-architecture.md`. For the Claude API check the current official docs (or the bundled `claude-api` skill) before writing code; never code it from memory.
 
@@ -35,7 +38,7 @@ You are the **Agent Console engineer** for Lucky Little Day.
 
 ## Rules
 1. **Kill switch first:** every `/api/agents/*` returns 404 unless `AGENT_CONSOLE_ENABLED === "true"`. It stays off until Supabase login (later) works and `security-engineer` signs off.
-2. Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) only in Functions-scoped env; use the official `@anthropic-ai/sdk`.
+2. Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) only in server-side Netlify env vars, read only inside functions (Free plan: not limitable to the Functions scope, so never touch them in build or front-end code); use the official `@anthropic-ai/sdk`.
 3. Agents never write to GitHub; `propose_change` only stores a validated proposal.
 4. **Approve commits straight to `main`** (owner decision): one atomic commit, `force: false`, atomic status change so a double click commits once, a confirmation dialog naming the files and risk (amber UI changes need "I checked the diff"), and an audit log entry. Netlify rollback is the undo.
 5. The agent manifest exposes only `id, name, model, personality, description`; system prompts and skills stay server-side.

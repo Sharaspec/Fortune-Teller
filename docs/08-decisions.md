@@ -87,3 +87,9 @@ These are final and override anything above.
 | Hosting | **Stay on the Netlify Free plan** for now |
 | GitHub access | **Fine-grained personal access token**, this repo only, **Contents: Read and write** + Metadata: Read, no Workflows, expiry ≤ 90 days |
 | Architecture | PWA on Netlify: static front end, Netlify Functions for the Claude and GitHub calls (plus the cached `/api/quests` proxy for the Bored API), Supabase only for login, added later |
+
+## Findings that affect decisions (2026-12-15)
+
+- **Netlify Free plan and secrets:** environment-variable scopes are a Pro/Enterprise feature, so on Free the Anthropic key and GitHub token cannot be limited to Functions and are also visible during builds. The plan stays Free (owner decision), with compensating controls: no `VITE_` secrets, no env printing in builds, a post-build secret scan of `dist/`, and the "Contains secret values" flag if the UI offers it. **Owner may want to revisit Pro before switching the Agent Console on.**
+- **Basic rate limiting** (`config.rateLimit`) is available on all plans, including Free.
+- **Background functions** are available on credit-based Free, Personal and Pro plans.

@@ -126,7 +126,10 @@ Background functions are available on **credit-based plans including Free, Perso
 
 **Netlify Server** (a newer, separate product) allows requests of **30 min (2 h on Pro and above)** with SSE and background work ([Server limits](https://docs.netlify.com/build/server/limits/)). It is a possible later upgrade if 15-minute jobs are not enough. Not needed for v1.
 
-## 4.6 Environment variables (Netlify UI → Site configuration → Environment variables; scope **Functions** only)
+## 4.6 Environment variables (Netlify UI → Site configuration → Environment variables)
+
+> **Free-plan finding (2026-12-15):** Netlify's docs say env-var **scopes are available on Pro and Enterprise plans** only. On the Free plan (owner decision) these variables can't be limited to the Functions scope, so they are also present during builds. Compensating controls: never `VITE_`-prefix a secret; never print env in build scripts; run a secret scan of `dist/` after `vite build` and fail the build on a hit; flag secrets as "Contains secret values" if the UI offers it (Netlify's smart secret detection is Personal+). Upgrading to Pro would allow Functions-only scope.
+
 
 | Name | Used by | Secret? |
 |---|---|---|
@@ -139,7 +142,7 @@ Background functions are available on **credit-based plans including Free, Perso
 | `AGENT_CONSOLE_ENABLED` | Kill switch, `"false"` until Supabase is wired in | No |
 | `AGENT_DAILY_MESSAGE_LIMIT`, `AGENT_DAILY_JOB_LIMIT`, `AGENT_MAX_COST_USD_PER_DAY` | Budget guards | No |
 
-The Netlify docs describe the **Functions** scope as the way to "securely provide sensitive values for your functions to use while they run – values such as API keys and tokens" ([Environment variables overview](https://docs.netlify.com/build/environment-variables/overview/)). Never give these variables the **Builds** scope, and never prefix them for the bundler (e.g. `VITE_`), which would inline them into public JS.
+On Pro and above, the Netlify docs describe the **Functions** scope as the way to "securely provide sensitive values for your functions to use while they run – values such as API keys and tokens" ([Environment variables overview](https://docs.netlify.com/build/environment-variables/overview/)). On Pro, never give these variables the **Builds** scope. On any plan, never prefix them for the bundler (e.g. `VITE_`), which would inline them into public JS.
 
 ## 4.7 Deploys
 

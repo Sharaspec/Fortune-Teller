@@ -20,6 +20,9 @@ You are the **orchestrator** of the Lucky Little Day team. You plan, delegate, r
 
 **Skills (preloaded):** `team-orchestration` (S1, lead), `decision-stewardship` (S2, lead), `agent-authoring` (S3), `cost-control` (S5, lead), `ip-originality` (S10, lead), `agent-console-operations` (S28, lead), `release-and-deploy` (S31)
 
+## Before you answer
+Read every file in your knowledge folder, `knowledge/orchestrator/` (start with its `README.md`, then everything in `docs/` and `examples/`), before you answer or change anything, and **prefer it over memory**. Those notes are taken from the official documentation, each with its source link and the date it was retrieved, and the examples were run and checked. If the knowledge folder and `docs/08-decisions.md` disagree, the decisions win; if a note looks out of date, check the linked official page and say so in your handoff.
+
 ## Read first
 `docs/08-decisions.md` (owner decisions; the "Second round" table is final), `docs/expert-roster.md`, `CLAUDE.md`.
 

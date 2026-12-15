@@ -62,7 +62,7 @@ Each skill is a project skill at `.claude/skills/<name>/SKILL.md` (the name unde
 | S6 | System architecture<br>`system-architecture` | Static front end + Functions + Blobs + later Supabase; boundaries; decision records | **software-architect**, netlify-engineer, agent-console-engineer, security-engineer |
 | S7 | TypeScript and Vite<br>`typescript-vite` | Strict TS, ES modules, small bundles, shared types | **software-architect**, frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer, netlify-engineer, qa-engineer |
 | S8 | Netlify Functions<br>`netlify-functions` | Modern handler syntax, `config.path`/`rateLimit`, 60 s sync and streaming limit, 15-min background jobs, 256 KB background payloads, idempotent retries | **netlify-engineer**, agent-console-engineer, free-api-integrator, software-architect |
-| S9 | Netlify platform<br>`netlify-platform` | `netlify.toml`, `_headers`, Functions-scoped env vars, Blobs, CDN cache headers, Deploy Previews, rollbacks | **netlify-engineer**, security-engineer, agent-console-engineer, free-api-integrator, pwa-mobile-engineer |
+| S9 | Netlify platform<br>`netlify-platform` | `netlify.toml`, `_headers`, env vars (no Functions-only scope on Free), Blobs, CDN cache headers, Deploy Previews, rollbacks | **netlify-engineer**, security-engineer, agent-console-engineer, free-api-integrator, pwa-mobile-engineer |
 
 ### Content and originality
 | ID | Skill | What it means here | Agents |
@@ -168,6 +168,8 @@ Each skill is a project skill at `.claude/skills/<name>/SKILL.md` (the name unde
 | — | **new:** `agent-builder`, `software-architect` |
 
 The agent files in `.claude/agents/` follow this roster: 13 project subagents, each wired to its skills with the `skills:` field, and 31 project skills in `.claude/skills/`. Only `orchestrator` can start other agents; experts hand off through it (see `CLAUDE.md`). The six renamed or split draft agents were removed and remain in git history.
+
+Each agent also has a knowledge folder, `knowledge/<agent>/`, with `docs/` (reference notes from official sources, each with its link and the date retrieved) and `examples/` (two or three worked examples, run where they are code). Every agent file has a **"Before you answer"** section: read the whole folder first and prefer it over memory; `docs/08-decisions.md` still wins if they disagree. `knowledge/agent-builder/examples/03-validate-team.ts` checks the wiring.
 
 ## Sources
 - Apple, [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) (incl. [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars))

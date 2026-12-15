@@ -1,0 +1,43 @@
+{
+  "_note": "Worked example: original content written from scratch for Lucky Little Day (2026-12-15). Checked by 02-check-content.ts.",
+  "globeAnswers": [
+    { "id": "globe-0001", "mood": "yes", "text": "The stars are giggling: yes." },
+    { "id": "globe-0002", "mood": "yes", "text": "A tiny yes is tiptoeing toward you." },
+    { "id": "globe-0003", "mood": "yes", "text": "The stardust spells it out: go for it." },
+    { "id": "globe-0004", "mood": "maybe", "text": "Ask again after a snack." },
+    { "id": "globe-0005", "mood": "maybe", "text": "The glitter is still deciding. So can you." },
+    { "id": "globe-0006", "mood": "maybe", "text": "Half the sparkles say yes. The other half are napping." },
+    { "id": "globe-0007", "mood": "notNow", "text": "The stardust says: not today, maybe Tuesday." },
+    { "id": "globe-0008", "mood": "notNow", "text": "Let this one rest. A better door is warming up." },
+    { "id": "globe-0009", "mood": "notNow", "text": "The globe suggests a cup of tea first." }
+  ],
+  "fortunes": [
+    { "id": "fortune-0001", "text": "A small kindness you forgot about is still traveling." },
+    { "id": "fortune-0002", "text": "Your next good idea is hiding in a boring moment." },
+    { "id": "fortune-0003", "text": "Someone is glad you exist today, even if they haven't said so yet." },
+    { "id": "fortune-0004", "text": "The thing you keep putting off is smaller than it looks." },
+    { "id": "fortune-0005", "text": "A good conversation is waiting at an unexpected table." },
+    { "id": "fortune-0006", "text": "You will notice something beautiful that nobody else did." },
+    { "id": "fortune-0007", "text": "Today rewards curiosity more than speed." },
+    { "id": "fortune-0008", "text": "A question you ask will help someone else too." },
+    { "id": "fortune-0009", "text": "Your laugh will be the best part of someone's afternoon." },
+    { "id": "fortune-0010", "text": "Rest counts as progress. The cookie insists." },
+    { "id": "fortune-0011", "text": "Something you made with care will be noticed." },
+    { "id": "fortune-0012", "text": "A small step today makes tomorrow feel lighter." }
+  ],
+  "quests": [
+    { "id": "quest-0001", "minutes": 1, "text": "Drink a full glass of water" },
+    { "id": "quest-0002", "minutes": 2, "text": "Text someone a compliment" },
+    { "id": "quest-0003", "minutes": 2, "text": "Stretch your neck and shoulders" },
+    { "id": "quest-0004", "minutes": 5, "text": "Tidy one drawer" },
+    { "id": "quest-0005", "minutes": 3, "text": "Write down three things that went okay today" },
+    { "id": "quest-0006", "minutes": 5, "text": "Step outside and find something green" },
+    { "id": "quest-0007", "minutes": 2, "text": "Put on a song you love and listen to all of it" },
+    { "id": "quest-0008", "minutes": 4, "text": "Delete ten photos you don't need" }
+  ],
+  "grownUpFortunes": [
+    { "id": "grownup-0001", "text": "Your inbox fears you. Use this power wisely." },
+    { "id": "grownup-0002", "text": "A meeting today could have been an email. Be the email." },
+    { "id": "grownup-0003", "text": "Someone's crush on you is more obvious than they think." }
+  ]
+}

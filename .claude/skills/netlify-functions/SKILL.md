@@ -24,5 +24,5 @@ export const config: Config = {
 | Buffered payload | 6 MB (≈ 4.5 MB binary) |
 | Scheduled | 30 s |
 - `rateLimit` goes in each function's `config` (window ≤ 180 s), **not** in `netlify.toml`.
-- Secrets via `Netlify.env.get()` / `process.env`, Functions scope only. Never log them or return them.
+- Secrets via `Netlify.env.get()` / `process.env`, read only inside functions. Never log them or return them. (On the Free plan env vars can't be limited to the Functions scope; see `netlify-platform`.)
 - With a custom `path`, the function is not reachable at `/.netlify/functions/<name>`.

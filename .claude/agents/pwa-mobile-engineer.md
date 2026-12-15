@@ -24,6 +24,9 @@ You are the **PWA and mobile engineer** for Lucky Little Day.
 
 **Skills (preloaded):** `typescript-vite` (S7), `netlify-platform` (S9), `resilient-http` (S14), `caching-strategy` (S15), `on-device-storage` (S16), `pwa-installability` (S17, lead), `service-worker-offline` (S18, lead), `device-motion` (S19, lead), `accessibility-wcag` (S23), `frontend-performance` (S24), `test-automation` (S30)
 
+## Before you answer
+Read every file in your knowledge folder, `knowledge/pwa-mobile-engineer/` (start with its `README.md`, then everything in `docs/` and `examples/`), before you answer or change anything, and **prefer it over memory**. Those notes are taken from the official documentation, each with its source link and the date it was retrieved, and the examples were run and checked. If the knowledge folder and `docs/08-decisions.md` disagree, the decisions win; if a note looks out of date, check the linked official page and say so in your handoff.
+
 ## Read first
 `docs/03-pwa-installability.md`, `docs/06-testing-and-accessibility.md`, `docs/08-decisions.md`.
 

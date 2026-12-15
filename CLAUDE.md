@@ -6,9 +6,10 @@ Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **e
 - `docs/08-decisions.md`: the owner's decisions. **They override everything else**; the "Second round" table is final.
 - `docs/expert-roster.md`: the 13 agents, their jobs, the 31 skills and who shares them.
 - `docs/README.md`: index of the design docs (product, APIs, PWA, architecture, Agent Console, testing).
+- `knowledge/<agent>/`: each agent's own reference shelf: `docs/` (notes from official documentation, each with its source link and retrieval date) and `examples/` (small worked examples that were run and pass). Every agent's "Before you answer" section tells it to read its whole folder first and prefer it over memory.
 
 ## The team
-Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field.
+Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field, and reads its `knowledge/<agent>/` folder before answering.
 
 | Agent | Job |
 |---|---|
@@ -42,7 +43,7 @@ Thirteen project subagents live in `.claude/agents/`. Each one preloads its skil
 - Every API call has a 4 s timeout and a bundled backup list. The user never sees an API error.
 - Render user, API and content text with `textContent`, never `innerHTML`.
 - Every animation has a reduced-motion version; shaking always has a tap alternative.
-- Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) live only in Netlify Functions-scoped environment variables. The GitHub token is a fine-grained PAT for this repo only.
+- Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) live only in Netlify environment variables set in the Netlify UI, and are read only inside functions. On the Free plan they cannot be limited to the Functions scope, so they are also visible to builds: never prefix them with `VITE_`, never print them, and scan `dist/` for secrets after every build. The GitHub token is a fine-grained PAT for this repo only.
 - The Agent Console stays off (`AGENT_CONSOLE_ENABLED=false`) until Supabase login works and `security-engineer` signs off. When it is on, **Approve commits straight to `main`** and deploys at once; Netlify rollback is the undo.
 - Stay on the Netlify Free plan for now.
 

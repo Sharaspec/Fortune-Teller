@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Stardust Globe · Lucky Little Day</title>
+  <style>
+    :root { --cream:#FFF8F1; --lavender:#DCD3F5; --plum:#3B2A4A; }
+    body { margin:0; background:var(--cream); color:var(--plum); font: 1rem/1.5 system-ui, sans-serif; }
+    main { padding: 1rem; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+    button { min-height:44px; min-width:44px; padding: .5rem 1rem; background:var(--lavender); color:var(--plum); border:2px solid var(--plum); border-radius: 1rem; font-size: 1rem; }
+    .globe { transition: transform .8s; }
+    @media (prefers-reduced-motion: reduce) { .globe { transition: opacity .2s; } }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-around; background: var(--lavender); padding-bottom: env(safe-area-inset-bottom); }
+    nav a { color: var(--plum); padding: .75rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1 tabindex="-1">Stardust Globe</h1>
+    <label for="q">Your question (optional, never saved)</label>
+    <input id="q" type="text" autocomplete="off">
+    <div class="globe" aria-busy="false" id="globe">✨</div>
+    <button id="reveal" type="button">Shake or tap</button>
+    <p id="answer"></p>
+    <p id="advice"></p>
+    <p><small>Just for fun: not real advice.</small></p>
+    <div id="status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
+  <nav aria-label="Main">
+    <a href="#globe" aria-current="page">Stardust Globe</a>
+    <a href="#cookie">Fortune Cookie</a>
+    <a href="#quests">Micro Quests</a>
+  </nav>
+  <script>
+    const BACKUP_ADVICE = ["Pick the smallest next step and take it."];
+    const ANSWERS = ["The stars are giggling: yes.", "Ask again after a snack."];
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    async function advice() {
+      const ctl = new AbortController(); const t = setTimeout(() => ctl.abort(), 4000);
+      try {
+        const r = await fetch("https://api.adviceslip.com/advice", { signal: ctl.signal, cache: "no-store" });
+        const d = r.ok ? await r.json() : null;
+        return d?.slip?.advice ?? BACKUP_ADVICE[0];
+      } catch { return BACKUP_ADVICE[0]; } finally { clearTimeout(t); }
+    }
+    document.getElementById("reveal").addEventListener("click", async () => {
+      const globe = document.getElementById("globe"); const status = document.getElementById("status");
+      globe.setAttribute("aria-busy", "true");
+      const [a, adv] = [ANSWERS[0], await advice()];
+      await new Promise((r) => setTimeout(r, reduce ? 200 : 1500)); // the swirl
+      document.getElementById("answer").textContent = a;
+      document.getElementById("advice").textContent = "Advice: " + adv;
+      document.getElementById("q").value = ""; // the question is never kept
+      globe.setAttribute("aria-busy", "false");
+      status.textContent = "";
+      requestAnimationFrame(() => { status.textContent = `The globe says: ${a} Advice: ${adv}`; });
+    });
+  </script>
+</body>
+</html>

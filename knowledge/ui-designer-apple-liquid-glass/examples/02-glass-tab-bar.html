@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Glass tab bar · Lucky Little Day</title>
+  <style>
+    /* Tokens (owner decision: cozy pastel) */
+    :root {
+      --cream:#FFF8F1; --peach:#FFD8C2; --mint:#CDEFE3; --lavender:#DCD3F5; --plum:#3B2A4A; --gold:#C9963A;
+      --radius: 1.25rem; --dur-reveal: 1800ms; --ease-soft: cubic-bezier(.2,.8,.2,1);
+      font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; /* system font, no SF Pro files */
+    }
+    body { margin:0; min-height:100vh; background: var(--cream); color: var(--plum); }
+    /* Busy content scrolling under the bar, to prove legibility */
+    .content { padding: 1rem 1rem 7rem; display:grid; gap:1rem; }
+    .card { height: 7rem; border-radius: var(--radius); background: linear-gradient(135deg, var(--peach), #E0457B 60%, var(--mint)); }
+
+    /* Liquid-Glass-inspired functional layer: ONLY the tab bar is glass */
+    .tabbar {
+      position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom));
+      display: flex; justify-content: space-around; gap: .5rem; padding: .375rem;
+      border-radius: 999px;
+      background: color-mix(in oklab, var(--lavender) 55%, transparent);
+      -webkit-backdrop-filter: blur(18px) saturate(1.4);
+      backdrop-filter: blur(18px) saturate(1.4);
+      border: 1px solid rgb(255 255 255 / .55);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 8px 24px rgb(59 42 74 / .14);
+    }
+    .tab {
+      min-width: 44px; min-height: 44px; flex: 1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      border-radius: 999px; color: var(--plum); text-decoration: none; font-size: .8125rem; font-weight: 600;
+      transition: background-color 200ms var(--ease-soft);
+    }
+    .tab svg { width: 24px; height: 24px; }
+    .tab[aria-current="page"] { background: rgb(59 42 74 / .12); }
+    .tab:focus-visible { outline: 3px solid var(--plum); outline-offset: 2px; }
+
+    /* Solid fallbacks: no backdrop-filter support, Reduce Transparency, or our in-app toggle */
+    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+      .tabbar { background: var(--lavender); }
+    }
+    @media (prefers-reduced-transparency: reduce) {
+      .tabbar { background: var(--lavender); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+    :root[data-reduce-transparency] .tabbar { background: var(--lavender); backdrop-filter: none; -webkit-backdrop-filter: none; }
+    @media (prefers-contrast: more) { .tabbar { border: 2px solid var(--plum); } }
+
+    /* Motion tokens shrink under Reduce Motion */
+    .stardust { transition: opacity var(--dur-reveal) var(--ease-soft), transform var(--dur-reveal) var(--ease-soft); }
+    @media (prefers-reduced-motion: reduce) { :root { --dur-reveal: 200ms; } .stardust { transform: none !important; } }
+  </style>
+</head>
+<body>
+  <main class="content" aria-label="Demo content">
+    <h1>Stardust Globe</h1>
+    <div class="stardust" aria-hidden="true">✨</div>
+    <div class="card"></div><div class="card"></div><div class="card"></div>
+  </main>
+  <nav class="tabbar" aria-label="Main">
+    <a class="tab" href="#globe" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="7" fill="currentColor"/><rect x="7" y="18" width="10" height="3" rx="1.5" fill="currentColor"/></svg>
+      Globe</a>
+    <a class="tab" href="#cookie">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14a9 6 0 0 0 18 0Z" fill="currentColor"/></svg>
+      Cookie</a>
+    <a class="tab" href="#quests">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" stroke="currentColor" stroke-width="3" fill="none"/></svg>
+      Quests</a>
+  </nav>
+</body>
+</html>

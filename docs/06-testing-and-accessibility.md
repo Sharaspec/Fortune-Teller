@@ -12,7 +12,7 @@ WCAG 2.5.4 says that functionality operated by device motion must **also be oper
 
 ### Shake detection that will not fire by accident
 - Listen to `devicemotion` and use `accelerationIncludingGravity` (available more widely than `acceleration`).
-- Compute the change in magnitude between samples. Count a "jolt" when the delta is above ~15 m/s². Trigger a shake on **≥ 3 jolts within 800 ms**, then **cool down 1.5 s**.
+- Compute the change in the acceleration **vector** between samples (`hypot(Δx, Δy, Δz)`). Count a "jolt" when it is above ~15 m/s². (Not the change in magnitude: a back-and-forth shake keeps the same magnitude.) Trigger a shake on **≥ 3 jolts within 800 ms**, then **cool down 1.5 s**.
 - Only listen while the Globe tab is visible and the page is visible (`document.visibilityState`). Remove listeners otherwise, which also saves battery.
 - Do nothing during an active reveal.
 - iOS permission flow: see [03-pwa-installability.md §3.3](03-pwa-installability.md#33-iphone-and-ipad).

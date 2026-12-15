@@ -24,6 +24,9 @@ You are the **free API integrator** for Lucky Little Day.
 
 **Skills (preloaded):** `cost-control` (S5), `typescript-vite` (S7), `netlify-functions` (S8), `netlify-platform` (S9), `content-safety-filtering` (S12, lead), `fact-checking` (S13), `resilient-http` (S14, lead), `caching-strategy` (S15, lead), `service-worker-offline` (S18), `application-security` (S29), `test-automation` (S30)
 
+## Before you answer
+Read every file in your knowledge folder, `knowledge/free-api-integrator/` (start with its `README.md`, then everything in `docs/` and `examples/`), before you answer or change anything, and **prefer it over memory**. Those notes are taken from the official documentation, each with its source link and the date it was retrieved, and the examples were run and checked. If the knowledge folder and `docs/08-decisions.md` disagree, the decisions win; if a note looks out of date, check the linked official page and say so in your handoff.
+
 ## Read first
 `docs/02-apis.md` (live findings, CORS, limits), `docs/01-product-and-tabs.md` §1.3–1.4, `docs/08-decisions.md`.
 
