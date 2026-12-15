@@ -132,7 +132,6 @@ input::placeholder, textarea::placeholder { color: #7D6E8A; }
   box-shadow: 0 8px 22px rgba(120, 80, 40, 0.18); border: 1px solid #F1DCC6; backface-visibility: hidden; -webkit-backface-visibility: hidden;
   background-image: repeating-linear-gradient(180deg, transparent 0 27px, rgba(230, 170, 140, 0.18) 27px 28px), linear-gradient(180deg, #FFFEFB, #FFF8EE); }
 .slip-back { position: absolute; inset: 0; transform: rotateY(180deg); display: flex; flex-direction: column; justify-content: center; }
-.slip-back:not([hidden]) { display: flex !important; }
 .slip-kicker { margin: 0 0 4px; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--peach-deep); font-weight: 700; }
 .slip-text { margin: 0; font-size: 1.08rem; font-weight: 650; line-height: 1.35; overflow-wrap: anywhere; }
 .slip-text.small { font-size: 0.95rem; font-weight: 550; }
@@ -173,10 +172,6 @@ input::placeholder, textarea::placeholder { color: #7D6E8A; }
 .setting input[type="checkbox"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.2); transition: transform 0.2s; }
 .setting input[type="checkbox"]:checked { background: #6F58C2; }
 .setting input[type="checkbox"]:checked::after { transform: translateX(20px); }
-.account-area p { margin: 6px 0; }
-.btn-google { background: #FFFFFF; border: 1px solid #747775; color: #1F1F1F; font-weight: 600; gap: 10px; }
-.btn-google svg { width: 18px; height: 18px; }
-.btn-danger { color: #A3243B; border-color: rgba(163, 36, 59, 0.35); }
 .toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(var(--tabbar-h) + 22px + env(safe-area-inset-bottom)); z-index: 40;
   display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border-radius: 999px; background: var(--plum); color: #fff; box-shadow: var(--shadow); max-width: calc(100% - 24px); }
 .toast .btn { background: #fff; color: var(--plum); }
@@ -200,6 +195,7 @@ input::placeholder, textarea::placeholder { color: #7D6E8A; }
 .calm .slip.flipped .slip-inner { transform: none; }
 .calm .slip.flipped .slip-front { display: none; }
 .calm .slip-back { position: static; transform: none; }
+.calm .slip:not(.flipped) .slip-back { display: none; }
 .fade-in { animation: fade-in 0.45s ease both !important; animation-duration: 0.45s !important; }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
 @media (prefers-reduced-transparency: reduce) {
