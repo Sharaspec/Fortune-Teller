@@ -38,7 +38,7 @@ a { color: var(--amber); text-underline-offset: 3px; }
 /* ---------- Header: title, menu and the three tabs at the top ---------- */
 .app-header {
   position: sticky; top: 0; z-index: 20; padding: calc(8px + env(safe-area-inset-top)) 14px 10px;
-  background: rgba(23, 18, 43, 0.82); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
+  background: rgba(23, 18, 43, 0.96); backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2);
   border-bottom: 1px solid rgba(255, 214, 170, 0.12);
 }
 .header-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; max-width: 640px; margin: 0 auto; }
@@ -318,3 +318,40 @@ input::placeholder, textarea::placeholder { color: #A898B5; }
   .tip-card::before { width: 120px; }
   .item-actions { margin-left: auto; }
 }
+
+/* ---------- Paper sections: My list (notebook page) and Daily habits (index card) ---------- */
+.paper { position: relative; color: var(--paper-ink); border: 1px solid #E5CBA6; border-radius: 6px; box-shadow: 0 14px 30px rgba(5, 2, 14, 0.5);
+  background: linear-gradient(180deg, #FFF8EA, #FAEAD0); }
+.paper h2 { color: var(--paper-ink); }
+.paper .hint, .paper .item-meta { color: #5E4652; }
+.paper .field-label { color: var(--paper-ink); }
+.paper :focus-visible { outline-color: #7A3A18; }
+.paper input[type="text"], .paper textarea { background: #FFFDF7; color: var(--paper-ink); border-color: #D9BC98; }
+.paper input[type="text"]:focus, .paper textarea:focus { border-color: #B8642E; }
+.paper input::placeholder, .paper textarea::placeholder { color: #75606C; }
+.paper .btn:not(.btn-primary) { background: transparent; color: #5A2A14; border-color: rgba(122, 58, 24, 0.4); }
+.paper .btn:not(.btn-primary):hover { background: rgba(122, 58, 24, 0.08); }
+.paper .item { background: rgba(255, 255, 255, 0.55); border-color: rgba(150, 100, 70, 0.22); }
+.paper .item.done { background: rgba(156, 199, 168, 0.32); border-color: rgba(60, 120, 80, 0.3); }
+.paper .item.done .item-text { text-decoration-color: rgba(36, 85, 58, 0.8); }
+.paper .item.skip { background: rgba(255, 255, 255, 0.3); }
+.paper .item.skip .item-text { color: #5E4652; }
+.paper .badge { background: #D3E9D9; color: #24553A; }
+.paper .item.skip .badge { background: #EFE3D6; color: #5E4652; }
+.paper .chip { background: #EEE2F2; color: #4A3858; }
+
+/* My list: a notebook page with ruled lines, a margin line and a strip of tape */
+.paper-lined { transform: rotate(0.5deg); padding-left: 46px;
+  background:
+    linear-gradient(90deg, transparent 32px, rgba(216, 111, 117, 0.5) 32px 34px, transparent 34px),
+    repeating-linear-gradient(180deg, transparent 0 29px, rgba(120, 150, 200, 0.22) 29px 30px),
+    linear-gradient(180deg, #FFFBF1, #FAEFDC); }
+.paper-lined::before { content: ""; position: absolute; top: -10px; right: 26px; width: 84px; height: 22px; rotate: -4deg;
+  background: rgba(156, 199, 168, 0.6); border-radius: 3px; box-shadow: 0 1px 3px rgba(5, 2, 14, 0.25); }
+
+/* Daily habits: an index card held by a little pin */
+.paper-index { transform: rotate(-0.5deg); padding-top: 24px; border-top: 6px solid #D86F75; }
+.paper-index::before { content: ""; position: absolute; top: -13px; left: 50%; width: 18px; height: 18px; translate: -50% 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFD9A0, #E3793F 55%, #9A4A22); box-shadow: 0 2px 4px rgba(5, 2, 14, 0.45); }
+.calm .paper-lined, .calm .paper-index { transform: none; }
+@media (prefers-reduced-transparency: reduce) { .paper { background: #FFF8EA; } }
