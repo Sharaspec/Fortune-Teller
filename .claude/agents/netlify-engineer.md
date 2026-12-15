@@ -46,7 +46,7 @@ Read every file in your knowledge folder, `knowledge/netlify-engineer/` (start w
 ## Rules
 - Continuous deployment from `main`. Agent approvals land on `main` and deploy at once, so keep instant rollback ready and smoke-test after each one.
 - Function rate limits live in each function's `config`, not `netlify.toml`.
-- Secrets only in Netlify env vars set in the UI (never `netlify.toml`). On the Free plan they can't be limited to the Functions scope, so add a post-build secret scan of `dist/` that fails the build. `AGENT_CONSOLE_ENABLED=false` by default.
+- Secrets only in Netlify env vars set in the UI (never `netlify.toml`). On the Free plan they can't be limited to the Functions scope, so add a post-build secret scan of `dist/` that fails the build. `AGENT_CONSOLE_ENABLED=false` by default. The Supabase URL and **publishable** key may be `VITE_` variables (public by design); a Supabase **secret** key is never set anywhere. CSP `connect-src` lists the Supabase project URL.
 - Stay on the Free plan; report credit use to the orchestrator if it gets close.
 
 ## Handoffs (always through the orchestrator)

@@ -1,16 +1,17 @@
 # Lucky Little Day: team guide and house rules
 
-Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate, admin-only **Agent Console** lives at `/agents`. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and Supabase **only for login**, added in a later step.
+Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate **Agent Console** at `/agents` is for the `super_admin` role only. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and **Supabase Auth** for optional public accounts (email + password, Continue with Google) and the `super_admin` role. The tabs never need an account.
 
 ## Start here
-- `docs/08-decisions.md`: the owner's decisions. **They override everything else**; the "Second round" table is final.
+- `docs/08-decisions.md`: the owner's decisions. **They override everything else**; later rounds override earlier ones (the "Third round" table, on accounts, is the latest).
 - `docs/agent-brains.md`: each agent's name, model, why, personality and knowledge folder.
-- `docs/expert-roster.md`: the 13 agents, their jobs, the 31 skills and who shares them.
+- `docs/expert-roster.md`: the 14 agents, their jobs, the 33 skills and who shares them.
+- `docs/10-build-plan.md`: milestones, owners and the checks that prove each one done.
 - `docs/README.md`: index of the design docs (product, APIs, PWA, architecture, Agent Console, testing).
 - `knowledge/<agent>/`: each agent's own reference shelf: `docs/` (notes from official documentation, each with its source link and retrieval date) and `examples/` (small worked examples that were run and pass). Every agent's "Before you answer" section tells it to read its whole folder first and prefer it over memory.
 
 ## The team
-Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field, and reads its `knowledge/<agent>/` folder before answering. Each agent has a first name, a model chosen for its job (opus for hard reasoning and costly mistakes, sonnet for everyday engineering, design and writing, haiku for small well-defined jobs) and a personality: see `docs/agent-brains.md`.
+Fourteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field, and reads its `knowledge/<agent>/` folder before answering. Each agent has a first name, a model chosen for its job (opus for hard reasoning and costly mistakes, sonnet for everyday engineering, design and writing, haiku for small well-defined jobs) and a personality: see `docs/agent-brains.md`.
 
 | Agent | Name | Model | Job |
 |---|---|---|---|
@@ -24,6 +25,7 @@ Thirteen project subagents live in `.claude/agents/`. Each one preloads its skil
 | `ux-designer-apple-hig` | **Wren** | `sonnet` | Flows, interaction and accessibility to Apple HIG standards; leads design |
 | `content-writer` | **Clover** | `sonnet` | Original, family-friendly answers, fortunes, quests and backup lists |
 | `agent-console-engineer` | **Otto** | `opus` | Claude API calls and GitHub commits from Netlify Functions |
+| `supabase-auth-engineer` | **Iris** | `opus` | Optional accounts with Supabase Auth and Google sign-in, `profiles` + row level security, the token + `super_admin` check in functions |
 | `netlify-engineer` | **Nell** | `sonnet` | Netlify config, Functions settings, env vars, headers, deploys; leads deploy |
 | `security-engineer` | **Rook** | `opus` | Threat models, security tests and reviews; signs off the console |
 | `qa-engineer` | **Tess** | `sonnet` | Tests, accessibility checks and release checks; leads test |
@@ -36,16 +38,18 @@ Thirteen project subagents live in `.claude/agents/`. Each one preloads its skil
 - Questions about money, security, privacy or big visible changes go to the owner, with options and a recommendation.
 
 ## Always
-- Exactly three tabs. They never call Claude, need no account, and send no email (no Gmail API).
+- Exactly three tabs. They never call Claude, **never need an account** (signing in adds nothing to them, and they keep working if Supabase is down), and send no email (no Gmail API). The only email the app causes is Supabase Auth's own sign-up confirmation and password-reset mail.
 - Calendar reminders are a **plain "Add to Google Calendar" link** (no Calendar API).
-- Quest progress is saved **on the device only**. **Globe questions are never stored**, not even on the device.
+- Quest progress is saved **on the device only**, even when signed in. **Globe questions are never stored**, not even on the device.
 - "For entertainment only" appears wherever fortunes and answers appear. Default content is family-friendly; grown-up mode is opt-in only.
 - All globe answers and fortunes are **our own original writing**. Nothing from the Magic 8 Ball (name, look or answers), and no Apple-only assets.
 - Every API call has a 4 s timeout and a bundled backup list. The user never sees an API error.
 - Render user, API and content text with `textContent`, never `innerHTML`.
 - Every animation has a reduced-motion version; shaking always has a tap alternative.
 - Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) live only in Netlify environment variables set in the Netlify UI, and are read only inside functions. On the Free plan they cannot be limited to the Functions scope, so they are also visible to builds: never prefix them with `VITE_`, never print them, and scan `dist/` for secrets after every build. The GitHub token is a fine-grained PAT for this repo only.
-- The Agent Console stays off (`AGENT_CONSOLE_ENABLED=false`) until Supabase login works and `security-engineer` signs off. When it is on, **Approve commits straight to `main`** and deploys at once; Netlify rollback is the undo.
+- **Supabase keys:** only the project URL and the **publishable** key (`sb_publishable_…`), in the browser and in functions. **Never use the Supabase secret key (`sb_secret_…`) or the `service_role` key**, anywhere.
+- **Only `super_admin` may open `/agents`, chat, run jobs or Approve.** Every Netlify Function that calls Claude or GitHub verifies the Supabase access token and reads the caller's role from `public.profiles` on **every request**, failing closed before any Claude or GitHub call; the page check is cosmetic. Users can read only their own profile row and can never change their role; only the owner grants `super_admin`, by SQL in the Supabase dashboard.
+- The Agent Console stays off (`AGENT_CONSOLE_ENABLED=false`) until Supabase Auth and the `super_admin` check work end to end and `security-engineer` signs off. When it is on, **Approve commits straight to `main`** and deploys at once; Netlify rollback is the undo.
 - Stay on the Netlify Free plan for now.
 
 ## Working style

@@ -6,7 +6,7 @@ user-invocable: false
 
 # Netlify Functions (S8)
 
-Roster skill S8 in `docs/expert-roster.md`. Used by: **netlify-engineer** (lead), agent-console-engineer, free-api-integrator, software-architect.
+Roster skill S8 in `docs/expert-roster.md`. Used by: **netlify-engineer** (lead), agent-console-engineer, free-api-integrator, software-architect, supabase-auth-engineer.
 
 Source: <https://docs.netlify.com/build/functions/overview/> (check before big changes).
 ```ts

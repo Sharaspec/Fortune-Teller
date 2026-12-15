@@ -3,7 +3,7 @@
  *
  * Checks every .claude/agents/*.md and .claude/skills/*\/SKILL.md:
  * - frontmatter starts on line 1 and parses (simple YAML subset we use)
- * - agent names unique and equal to the roster's 13 names
+ * - agent names unique and equal to the roster's names (14 since the third round)
  * - required fields: name, description, tools, model, effort, color, personality, skills
  * - only `orchestrator` has the Agent tool
  * - every `skills:` entry exists as a folder; ≤ 32 per agent; every skill used
@@ -12,7 +12,7 @@
  * - each agent's skills equal its row in docs/expert-roster.md ("Skills by agent")
  * - each agent has "Before you answer", "Handoffs"/routing and "In the Agent Console" sections
  * - each agent has knowledge/<agent>/docs and examples with at least 2 files each
- * - brains: model is opus/sonnet/haiku; opus only for the four hard-reasoning agents; a unique first
+ * - brains: model is opus/sonnet/haiku; opus only for the five hard-reasoning agents; a unique first
  *   name in `personality: "<Name> - …"`, a "Who you are" section naming it, and a matching row in docs/agent-brains.md
  *
  * Run: node knowledge/agent-builder/examples/03-validate-team.ts
@@ -65,7 +65,7 @@ for (const d of skillDirs) {
 const agentFiles = readdirSync(new URL(".claude/agents/", root)).filter((f) => f.endsWith(".md"));
 const used = new Set<string>();
 let descChars = 0;
-const OPUS = new Set(["orchestrator", "software-architect", "security-engineer", "agent-console-engineer"]);
+const OPUS = new Set(["orchestrator", "software-architect", "security-engineer", "agent-console-engineer", "supabase-auth-engineer"]);
 const brainsDoc = read("docs/agent-brains.md");
 const names = new Map<string, string>();
 for (const f of agentFiles) {

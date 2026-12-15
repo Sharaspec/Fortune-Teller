@@ -6,7 +6,7 @@ user-invocable: false
 
 # TypeScript and Vite (S7)
 
-Roster skill S7 in `docs/expert-roster.md`. Used by: **software-architect** (lead), frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer, netlify-engineer, qa-engineer.
+Roster skill S7 in `docs/expert-roster.md`. Used by: **software-architect** (lead), frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer, netlify-engineer, qa-engineer, supabase-auth-engineer.
 
 - TypeScript `strict: true`; no `any` without a comment saying why; shared types in `src/types/`.
 - ES modules; small files with one job; no framework unless an ADR approves one. Main bundle **< 100 KB gzipped**.

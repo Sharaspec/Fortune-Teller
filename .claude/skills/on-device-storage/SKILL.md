@@ -6,9 +6,10 @@ user-invocable: false
 
 # On-device storage (S16)
 
-Roster skill S16 in `docs/expert-roster.md`. Used by: **frontend-engineer** (lead), pwa-mobile-engineer, qa-engineer, security-engineer.
+Roster skill S16 in `docs/expert-roster.md`. Used by: **frontend-engineer** (lead), pwa-mobile-engineer, qa-engineer, security-engineer, supabase-auth-engineer.
 
-- **Device only** (owner decision): no server, no account, no sync. **Globe questions are never stored**, not even locally.
+- **Device only** (owner decision): no server, no account needed, no sync, **even when the person is signed in**. **Globe questions are never stored**, not even locally.
+- The Supabase session (`sb-<project-ref>-auth-token`) is written by supabase-js and owned by `supabase-auth-engineer`; never read, copy or export it from app code, and keep it out of the `lld:` keys.
 - One versioned wrapper: `{ v: 1, ...data }` under a `lld:` prefix; a migration function per version bump.
 - Keys use the **local** date `YYYY-MM-DD` (from `Intl`/`Date` local parts, not `toISOString()`): `tip:<date>`, `habits:log:<date>`, `quests:log:<date>`.
 - No midnight job: a new date simply means a new key. Re-check the date on `visibilitychange`.

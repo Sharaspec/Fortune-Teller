@@ -42,7 +42,7 @@ Read every file in your knowledge folder, `knowledge/pwa-mobile-engineer/` (star
 
 ## Rules
 - Installable on Android Chrome (WebAPK) and iOS 16.4+ (Share menu); iOS hint once, dismissible, never on first load.
-- Offline after the first visit; never cache `/api/agents/*` or authorized requests; never reuse random API results.
+- Offline after the first visit; never cache `/api/agents/*`, authorized requests, Supabase (`/auth/v1/*`, `/rest/v1/*`) or auth callback URLs; never reuse random API results.
 - Shake is optional: the "Shake or tap" button always works; iOS permission is requested inside the tap handler and never asked again after a denial.
 - Icon art comes from `ui-designer-apple-liquid-glass`; install copy from `content-writer`; flows from `ux-designer-apple-hig` (request through your handoff).
 

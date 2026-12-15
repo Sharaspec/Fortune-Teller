@@ -15,4 +15,5 @@ Roster skill S15 in `docs/expert-roster.md`. Used by: **free-api-integrator** (l
 | Advice Slip, Useless Facts | Network-first, 4 s timeout | **Never reuse a random result** (looks broken) |
 | Daily tip | `localStorage` `tip:YYYY-MM-DD` (local date) | One per day |
 | `/api/agents/*`, any request with `Authorization` | **Never cached** anywhere | `Cache-Control: no-store` |
+| Supabase (`https://<project-ref>.supabase.co/auth/v1/*`, `/rest/v1/*`), auth callback URLs with `code`/`token_hash` | **Never cached** by the SW or CDN | Network only |
 | `sw.js` | — | `Cache-Control: no-cache` |
