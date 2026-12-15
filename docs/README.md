@@ -16,7 +16,8 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 | 6 | [06-testing-and-accessibility.md](06-testing-and-accessibility.md) | Tap alternative to shaking, reduced motion, screen reader announcements, unit/e2e/a11y test plan |
 | 7 | [07-open-questions.md](07-open-questions.md) | Questions for the owner, each with a default (now answered) |
 | 8 | [08-decisions.md](08-decisions.md) | **Owner decisions.** These override earlier defaults |
-| 9 | [09-agent-team.md](09-agent-team.md) | The nine agents in `.claude/agents/`: roles, models, personalities, how they work together |
+| 9 | [09-agent-team.md](09-agent-team.md) | First draft: the nine agents in `.claude/agents/`: roles, models, personalities, how they work together |
+| ★ | [expert-roster.md](expert-roster.md) | **Expert roster (current):** 13 agents incl. orchestrator, agent-builder, Sable and Wren; one-line jobs; skills and which agents share them |
 
 ## Key decisions at a glance
 

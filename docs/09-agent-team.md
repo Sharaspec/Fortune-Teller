@@ -1,4 +1,6 @@
-# 9. The agent team
+# 9. The agent team (first draft)
+
+> **Superseded by [expert-roster.md](expert-roster.md)**, which defines the 13-agent roster. The files in `.claude/agents/` still follow this draft until `agent-builder` rewrites them.
 
 Nine expert agents live in `.claude/agents/`. Each file has the standard Claude Code subagent frontmatter (`name`, `description`, `tools`, `model`, `effort`, `color`) plus our own **`personality:`** line for the Agent Console. Claude Code's docs say it "ignores a field it doesn't recognize without reporting an error", so the extra field is safe (checked 2026-12-15 in [Create custom subagents](https://code.claude.com/docs/en/sub-agents)).
 

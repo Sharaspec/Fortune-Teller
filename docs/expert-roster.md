@@ -1,0 +1,174 @@
+# Expert roster: who designs, builds, tests, deploys and runs Lucky Little Day
+
+**Architecture decision (owner, 2026-12-15).** Lucky Little Day is a **PWA on Netlify**: a static front end with three tabs (**Stardust Globe**, **Fortune Cookie**, **Micro Quests**), **Netlify Functions** for the Claude and GitHub calls, and **Supabase only for login**, added in a later step.
+
+> Note for the architect: one small extra function stays in the design. The Bored API sends no CORS header, so `/api/quests` proxies and caches it (see [02-apis.md](02-apis.md)). It holds no secrets and calls no Claude or GitHub API.
+
+This roster has **12 required agents** (exact names as given) and **1 added agent** that an app like this really needs. It replaces the nine-agent draft in [09-agent-team.md](09-agent-team.md). The mapping is at the end.
+
+---
+
+## 1. The roster
+
+| # | Agent | Persona | One-line job | Status |
+|---|---|---|---|---|
+| 1 | `orchestrator` | — | Runs the team: turns the owner's goals into a plan, assigns work, tracks decisions and signs off each milestone. | Required |
+| 2 | `agent-builder` | — | The meta agent: writes, tests and improves every agent file in `.claude/agents/`, including its own. | Required |
+| 3 | `software-architect` | — | Owns the system design (static site, Functions, Blobs, later Supabase), its boundaries and its decision records. | Required |
+| 4 | `free-api-integrator` | — | Connects Advice Slip, Useless Facts and the Bored API with timeouts, caching, content filters and backup lists. | Required |
+| 5 | `pwa-mobile-engineer` | — | Makes the app installable on iPhone and Android, work offline, and react to a shake (with a tap fallback). | Required |
+| 6 | `security-engineer` | — | Threat-models and reviews everything sensitive: secrets, auth, the path allow-list, CSP and prompt injection. | Required |
+| 7 | `agent-console-engineer` | — | Builds the admin Agent Console: Claude API chat and jobs, and approved GitHub commits, from Netlify Functions. | Required |
+| 8 | `ui-designer-apple-liquid-glass` | **Sable** | Designs the visual layer: pastel Liquid-Glass-inspired materials, the Stardust Globe, the cookie, icons and motion. | Required |
+| 9 | `ux-designer-apple-hig` | **Wren** | Designs the flows and interactions to Apple Human Interface Guidelines standards, with accessibility and no-pressure habits built in. | Required |
+| 10 | `content-writer` | — | Writes all original, family-friendly globe answers, cookie fortunes, quests, backup lists and microcopy. | Required |
+| 11 | `qa-engineer` | — | Proves it works: unit, end-to-end, offline, device-emulation and accessibility tests, and release checks. | Required |
+| 12 | `netlify-engineer` | — | Owns the Netlify side: build and deploy config, Functions settings and limits, env vars, headers, Blobs, previews and rollbacks. | Required |
+| 13 | `frontend-engineer` | — | Builds the three tabs in TypeScript: screens, animations, on-device storage, sharing and the calendar link. | **Added** |
+
+### Why `frontend-engineer` is added
+No required role implements the app's screens. The designers specify them; `pwa-mobile-engineer` owns install, offline and the shake sensor; `free-api-integrator` owns data. Someone must build the tab UIs, the glitter canvas, the cookie flip, the Micro Quests lists, Done/Skip/Undo, habit dates, sharing and the `.ics` and Calendar links. That is a full-time engineering role.
+
+### Considered and *not* added (covered by shared skills instead)
+| Candidate | Why not needed | Covered by |
+|---|---|---|
+| Accessibility specialist | WCAG work is spread across design, build and test | Wren (design), `frontend-engineer` (build), `qa-engineer` (verify) |
+| Supabase/auth engineer | Supabase is login only, one admin, later step | `security-engineer` + `agent-console-engineer` |
+| DevOps / release manager | Netlify handles CI/CD; nothing else to run | `netlify-engineer` + `qa-engineer` |
+| Fact-checker | Backup facts are a small list | `content-writer` (sources) + `free-api-integrator` (filters) |
+| Motion designer | Two signature animations | Sable + `frontend-engineer` |
+| Legal/IP reviewer | Main risks are known (Magic 8 Ball, Apple assets) | `content-writer`, Sable, Wren, `orchestrator` (see skill S10) |
+
+---
+
+## 2. Skills, and which agents share them
+
+**Bold** marks the skill's **lead** (owns the standard and has final say). The others use the skill in their own work.
+
+### Leadership and agents
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S1 | Team orchestration | Plans in small steps, delegation, milestone sign-off, escalating owner decisions | **orchestrator**, software-architect, agent-builder |
+| S2 | Decision and doc stewardship | Keeps `docs/08-decisions.md` and the design docs true; one change updates both | **orchestrator**, software-architect, agent-builder, security-engineer |
+| S3 | Agent authoring | Subagent files: frontmatter (`name`, `description`, `tools`, `model`, `effort`, `personality`), clear delegation descriptions, least-privilege tool lists | **agent-builder**, orchestrator, agent-console-engineer |
+| S4 | Prompt engineering and agent evals | System prompts that work in Claude Code *and* the console; small eval sets to check agents improved | **agent-builder**, agent-console-engineer, qa-engineer, content-writer |
+| S5 | Cost control | Claude spend caps, Netlify Free-plan credits, Bored API's 100 requests / 15 min | **orchestrator**, agent-console-engineer, netlify-engineer, free-api-integrator, agent-builder |
+
+### Architecture and platform
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S6 | System architecture | Static front end + Functions + Blobs + later Supabase; boundaries; decision records | **software-architect**, netlify-engineer, agent-console-engineer, security-engineer |
+| S7 | TypeScript and Vite | Strict TS, ES modules, small bundles, shared types | **software-architect**, frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer, netlify-engineer, qa-engineer |
+| S8 | Netlify Functions | Modern handler syntax, `config.path`/`rateLimit`, 60 s sync and streaming limit, 15-min background jobs, 256 KB background payloads, idempotent retries | **netlify-engineer**, agent-console-engineer, free-api-integrator, software-architect |
+| S9 | Netlify platform | `netlify.toml`, `_headers`, Functions-scoped env vars, Blobs, CDN cache headers, Deploy Previews, rollbacks | **netlify-engineer**, security-engineer, agent-console-engineer, free-api-integrator, pwa-mobile-engineer |
+
+### Content and originality
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S10 | IP originality | Nothing from the Magic 8 Ball (name, look, answers); no copied fortunes; no Apple assets the license limits to Apple platforms (SF Symbols, SF Pro font files). Use `system-ui` and our own icons | **orchestrator**, content-writer, ui-designer-apple-liquid-glass, ux-designer-apple-hig |
+| S11 | Original family-friendly writing | Brand voice, globe answers, fortunes, quests, backup advice, disclaimers | **content-writer**, ux-designer-apple-hig (microcopy) |
+| S12 | Content safety filtering | Word and topic denylists, blocked fact ids, retry-then-backup, labeling "not checked" | **free-api-integrator**, content-writer, qa-engineer, security-engineer |
+| S13 | Fact-checking and sourcing | Every backup fact has a reliable `sourceUrl`; known myths excluded | **content-writer**, free-api-integrator, qa-engineer |
+
+### Data and APIs
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S14 | Resilient HTTP integration | 4 s timeouts, response validation, CORS realities, rate limits, silent fallback | **free-api-integrator**, agent-console-engineer, pwa-mobile-engineer, netlify-engineer |
+| S15 | Caching strategy | CDN headers and Blobs for `/api/quests`; never reuse random results; never cache private or authorized responses | **free-api-integrator**, pwa-mobile-engineer, netlify-engineer, security-engineer |
+| S16 | On-device storage | Versioned `localStorage`, local-date keys, rollover, pruning, `storage.persist()`, iOS eviction rules | **frontend-engineer**, pwa-mobile-engineer, qa-engineer, security-engineer (privacy) |
+
+### Mobile and PWA
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S17 | PWA installability | Manifest, icons and screenshots, iOS "Add to Home Screen" hint, `beforeinstallprompt`/`navigator.install`, when a native wrapper would be needed | **pwa-mobile-engineer**, netlify-engineer, ui-designer-apple-liquid-glass (icons), qa-engineer |
+| S18 | Service worker and offline | Precache the shell and backup lists, network-first with timeouts, update toast | **pwa-mobile-engineer**, free-api-integrator, netlify-engineer, qa-engineer |
+| S19 | Device motion | `devicemotion`, iOS `requestPermission()` on tap, shake thresholds and cooldown, tap fallback | **pwa-mobile-engineer**, frontend-engineer, ux-designer-apple-hig, qa-engineer |
+
+### Design
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S20 | Visual design, Liquid-Glass-inspired | Pastel-tinted translucent layers in CSS (`backdrop-filter`, layered gradients, specular highlights), tokens, icons, the original glass-dome globe, contrast kept ≥ 4.5:1 on glass | **ui-designer-apple-liquid-glass**, frontend-engineer, ux-designer-apple-hig |
+| S21 | Motion design | Stardust canvas, cookie crack and slip flip; reduced-motion and reduced-transparency versions; GPU-friendly effects | **ui-designer-apple-liquid-glass**, frontend-engineer, ux-designer-apple-hig, qa-engineer |
+| S22 | Interaction design (Apple HIG) | Bottom tab bar, 44 pt targets, clear feedback, gestures with button alternatives, gentle onboarding, no-pressure habit patterns | **ux-designer-apple-hig**, ui-designer-apple-liquid-glass, frontend-engineer, content-writer |
+| S23 | Accessibility (WCAG 2.2 AA) | Motion actuation alternative (2.5.4), polite live regions, focus order, contrast, Dynamic Type, VoiceOver/TalkBack | **ux-designer-apple-hig**, qa-engineer, frontend-engineer, ui-designer-apple-liquid-glass, pwa-mobile-engineer |
+| S24 | Front-end performance | Bundle under 100 KB gzipped, LCP under 2.5 s, capped particle counts, limited `backdrop-filter` layers on mid-range phones | **frontend-engineer**, pwa-mobile-engineer, netlify-engineer, ui-designer-apple-liquid-glass |
+
+### Agent Console
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S25 | Claude API | Messages API, model IDs, streaming, manual tool loop, strict tools, prompt caching, refusals, effort, budgets | **agent-console-engineer**, agent-builder, software-architect, security-engineer |
+| S26 | GitHub REST | Git Data API single-commit changes, branches and PRs, merge, fine-grained token scopes | **agent-console-engineer**, security-engineer, netlify-engineer |
+| S27 | Supabase login (later step) | One admin, sign-ups off, JWT checks with `getClaims` / `getUser`, publishable key only in the browser | **security-engineer**, agent-console-engineer, software-architect |
+| S28 | Console operations | Running the console day to day: kill switch, daily caps, reviewing proposals and previews, token rotation, reading transcripts to improve agents | **orchestrator**, agent-console-engineer, agent-builder, security-engineer, netlify-engineer |
+
+### Security and quality
+| ID | Skill | What it means here | Agents |
+|---|---|---|---|
+| S29 | Application security | Threat models, secrets handling, path allow-list, CSP, `textContent`-only rendering, prompt-injection defenses, dependency audits | **security-engineer**, agent-console-engineer, software-architect, netlify-engineer, free-api-integrator |
+| S30 | Test automation | Vitest, Playwright with phone emulation, API mocking, offline, synthetic shakes, `axe` scans, nightly API contract test | **qa-engineer**, frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer |
+| S31 | Release and deploy | Deploy Previews, promotion to production, rollback, release checklist | **netlify-engineer**, qa-engineer, orchestrator |
+
+---
+
+## 3. Skills by agent
+
+| Agent | Skills |
+|---|---|
+| `orchestrator` | S1 · S2 · S3 · S5 · S10 · S28 · S31 |
+| `agent-builder` | S1 · S2 · S3 · S4 · S5 · S25 · S28 |
+| `software-architect` | S1 · S2 · S6 · S7 · S8 · S25 · S27 · S29 |
+| `free-api-integrator` | S5 · S7 · S8 · S9 · S12 · S13 · S14 · S15 · S18 · S29 · S30 |
+| `pwa-mobile-engineer` | S7 · S9 · S14 · S15 · S16 · S17 · S18 · S19 · S23 · S24 · S30 |
+| `security-engineer` | S2 · S6 · S9 · S12 · S15 · S16 · S25 · S26 · S27 · S28 · S29 |
+| `agent-console-engineer` | S3 · S4 · S5 · S6 · S7 · S8 · S9 · S14 · S25 · S26 · S27 · S28 · S29 · S30 |
+| `ui-designer-apple-liquid-glass` (Sable) | S10 · S17 · S20 · S21 · S22 · S23 · S24 |
+| `ux-designer-apple-hig` (Wren) | S10 · S11 · S19 · S20 · S21 · S22 · S23 |
+| `content-writer` | S4 · S10 · S11 · S12 · S13 · S22 |
+| `qa-engineer` | S4 · S7 · S12 · S13 · S16 · S17 · S18 · S19 · S21 · S23 · S30 · S31 |
+| `netlify-engineer` | S5 · S6 · S7 · S8 · S9 · S14 · S15 · S17 · S18 · S24 · S26 · S28 · S29 · S31 |
+| `frontend-engineer` | S7 · S16 · S19 · S20 · S21 · S22 · S23 · S24 · S30 |
+
+---
+
+## 4. Persona notes for the two designers
+
+**Sable: `ui-designer-apple-liquid-glass`.** Brings Apple's Liquid Glass sensibility (translucent, light-bending layers that let content show through) to the owner's **cozy pastel** palette: frosted lavender, peach and mint glass over a cream background, with plum text. Rules: CSS only, no Apple assets or copied UI; text on glass must still meet 4.5:1 contrast; every glass layer has a solid fallback for **Reduce Transparency** (`prefers-reduced-transparency` where supported, plus an in-app toggle) and for low-power phones. The Stardust Globe is our own glass dome, never anything resembling a Magic 8 Ball.
+
+**Wren: `ux-designer-apple-hig`.** Uses Apple's Human Interface Guidelines as the quality bar on the web: a clear bottom tab bar, 44 pt touch targets, immediate feedback, buttons for every gesture, plain language, and respect for system settings (Reduce Motion, larger text). Owns the "fun without pressure" rules: no streaks, Skip equals Done, no nagging. Works hand in hand with Sable (look) and `qa-engineer` (accessibility proof).
+
+---
+
+## 5. Who leads each phase
+
+| Phase | Lead | Core team | Reviewers |
+|---|---|---|---|
+| Design | ux-designer-apple-hig | ui-designer-apple-liquid-glass, content-writer, software-architect | orchestrator, security-engineer |
+| Build | software-architect | frontend-engineer, free-api-integrator, pwa-mobile-engineer, agent-console-engineer | security-engineer |
+| Test | qa-engineer | everyone writes tests for their own code | ux-designer-apple-hig (accessibility) |
+| Deploy | netlify-engineer | qa-engineer | security-engineer, orchestrator |
+| Run the Agent Console | orchestrator | agent-console-engineer, agent-builder | security-engineer (signs off before it is switched on) |
+
+---
+
+## 6. Mapping from the current `.claude/agents/` (nine-agent draft)
+
+| Current agent | Becomes |
+|---|---|
+| `product-lead` | `orchestrator` |
+| `ux-visual-designer` | split into `ui-designer-apple-liquid-glass` (Sable) and `ux-designer-apple-hig` (Wren) |
+| `frontend-engineer` | `frontend-engineer` (kept, the added role) |
+| `content-writer` | `content-writer` |
+| `api-integration-engineer` | `free-api-integrator` |
+| `pwa-platform-engineer` | split into `pwa-mobile-engineer` and `netlify-engineer` |
+| `agent-console-engineer` | `agent-console-engineer` |
+| `security-reviewer` | `security-engineer` (now also designs, not only reviews) |
+| `qa-accessibility-engineer` | `qa-engineer` (accessibility design moves to Wren) |
+| — | **new:** `agent-builder`, `software-architect` |
+
+The agent files themselves have not been rewritten yet. That is `agent-builder`'s first job.
+
+## Sources
+- Apple, [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) (incl. [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars))
+- Apple, [SF Symbols](https://developer.apple.com/sf-symbols/) and [Fonts](https://developer.apple.com/fonts/) (license terms limit use to Apple platforms)
+- Claude Code, [Create custom subagents](https://code.claude.com/docs/en/sub-agents)
+- Project docs [01](01-product-and-tabs.md)–[09](09-agent-team.md) in this folder
