@@ -92,3 +92,11 @@ After Phase 1, the main session started five real expert subagents in parallel t
 - **Clover (content-writer)** finished: `docs/reviews/clover-content.md`, 14 findings. Applied: items 3, 4, 5, 7, 8, 10 and 14 (the money prediction in a grown-up fortune, "Ask again" lines too close to a Magic 8 Ball answer, "simply", posture wording, smell wording, gentler stretch quests, a doodle quest's minutes). Item 6: the mcp-api.netlify.app link was kept (owner-required) and given a label. Not applied: the 22 backup facts still need a person to open their sources (item 1); spelling consistency and list sizes are nice-to-haves.
 - **Sable, Wren, Rook and Tess** were stopped at their first step by the account's monthly spend limit and produced no findings.
 - After the fixes: content check passed, 17/17 unit tests, build + dist secret scan (0 secrets), 39/39 e2e.
+
+## Owner redesign: "before sunrise" (main session, 2026-12-15)
+The owner asked for a darker, warmer, more human look, with a title screen first and tabs at the top. The account had reached its monthly spend limit, so expert subagents could not be started; the main session made these changes itself, following Sable's and Wren's rules, and checked them with screenshots and the full test suite.
+- New palette (night indigo and plum with sunrise ambers), Fraunces display font (self-hosted, OFL), whimsical tab titles with kickers and a squiggle.
+- Welcome screen with a slow sunrise and time-of-day greeting; the tabs moved to the top; the sparkles logo; a fortune-cookie app icon.
+- Moonlit snow globe; the cookie redrawn as a folded crescent.
+- A live Advice Slip line ("...your boss is a psychopath") got past the advice filter during the screenshot check; the filter now blocks insults, slurs about mental health, swearing and similar words, with unit tests.
+- Checks: typecheck, 17 unit tests, content check, build + dist secret scan (0), 39/39 e2e including axe on the dark theme.

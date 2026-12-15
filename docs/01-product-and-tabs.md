@@ -2,7 +2,7 @@
 
 > Owner decisions in [08-decisions.md](08-decisions.md) override anything below: family mode with an opt-in grown-up mode, cozy pastel look, English only.
 
-**Lucky Little Day** is a small, playful daily app with three tabs in a bottom tab bar. People open it for a moment of delight and one small push forward. There are no accounts, no email and no AI calls in the public tabs. Everything a visitor does is stored on their own device.
+**Lucky Little Day** is a small, playful daily app with three tabs at the top of the screen, after a "Lucky Little Day" welcome screen (Fourth round). People open it for a moment of delight and one small push forward. There are no accounts, no email and no AI calls in the public tabs. Everything a visitor does is stored on their own device.
 
 > **Entertainment only.** Every screen with a fortune, globe answer or prediction must say so. The plan is a short line under each reveal ("Just for fun, not real advice") plus a fuller note on the About screen. Our own lists must never predict health, money, legal outcomes, relationships ending or death.
 
@@ -28,7 +28,7 @@
 
 ## 1.1b App layout: the Lucky Little Day title
 
-**Lucky Little Day** is the app's name and its main title. The top of the app is a **title header** with "Lucky Little Day" and a short tagline, and the three game tabs sit right below it: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. On a phone, the tab bar stays at the bottom and the title header scrolls away with the page. The title is part of the app shell, **not a fourth tab** (owner decision, Third round). An optional "Sign in with Google" entry sits in the header or Settings; it never blocks the tabs.
+**Lucky Little Day** is the app's name and its main title. The top of the app is a **title header** with "Lucky Little Day" and a short tagline, and the three game tabs sit right below it: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. **Updated in the Fourth round:** the app opens on a full "Lucky Little Day" welcome screen (a slow sunrise, a greeting and three links), and the three tabs sit at the top under the title row. The welcome screen is **not a fourth tab**. An optional "Sign in with Google" entry sits in the header or Settings; it never blocks the tabs.
 
 ## 1.2 Tab 1: Stardust Globe
 

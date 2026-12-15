@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 test.use({ serviceWorkers: "allow" });
 test("works offline after the first visit (service worker)", async ({ page, context }) => {
   await page.route(/adviceslip|uselessfacts/, (r) => r.abort());
-  await page.goto("/");
+  await page.goto("/#globe");
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload(); // now controlled
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });

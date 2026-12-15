@@ -3,7 +3,7 @@ import backup from "../../content/advice-backup.json";
 import { pickFresh } from "../random.ts";
 
 export type Advice = { text: string; source: "api" | "backup" };
-const BAD = /\b(die|dead|death|kill\w*|drugs?|alcohol|beer|wine|drunk|sex\w*|naked|suicide|weapon\w*|god|religion|politic\w*)\b/i;
+const BAD = /\b(die|dead|death|kill\w*|drugs?|alcohol|beer|wine|drunk\w*|sex\w*|naked|suicide|weapon\w*|guns?|god|religion|politic\w*|psycho\w*|sociopath\w*|crazy|insane|lunatic|idiot\w*|stupid\w*|dumb|moron\w*|loser\w*|ugly|fat|hate\w*|cheat\w*|divorce\w*|revenge|fight\w*|blood\w*|damn\w*|hell|crap\w*|shit\w*|fuck\w*|bitch\w*|bastard\w*|ass|asshole\w*|piss\w*)\b/i;
 
 /** Advice Slip returns errors as HTTP 200 with a `message` object, and uses `id` (docs say `slip_id`). */
 export function parseSlip(data: unknown): string | null {

@@ -6,7 +6,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 |---|---|---|---|
 | 1 | Unverified fun facts | **Filter and label.** Use the Useless Facts API, filter it, label each fact "just for fun, not checked", and fall back to our checked facts | Doc 01 §1.3, doc 02 |
 | 2 | Audience | **Family mode by default + an opt-in "grown-up mode" toggle** (see below) | Doc 01 |
-| 3 | Look and mood | **Cozy pastel**: soft peach, mint and lavender on cream; rounded and calm | Doc 01, doc 03 manifest colours |
+| 3 | Look and mood | ~~Cozy pastel~~ → **dark, warm, "before sunrise"** (see Fourth round) | Doc 01, doc 03 manifest colours |
 | 4 | Languages | **English only** | All |
 | 5 | Lucky number on the slip | **Yes** (1–99, labeled for fun) | Doc 01 §1.3 |
 | 6 | Habit limit | 7 (default kept) | Doc 01 §1.4 |
@@ -113,6 +113,20 @@ These are final and override anything above. The Second-round decisions were re-
 | Scope for the graded demo | **Phase 1 only:** the three tabs, the APIs and `/api/quests`, How it works and Resources pages, PWA and offline, tests, README. **Phase 2 (Agents page, Google sign-in, `profiles`, super_admin gate, Approve) is postponed** and is not in the build (owner, 2026-12-15). See [10-build-plan.md](10-build-plan.md) |
 
 **Superseded by the Third round:** decision 19 (email + password admin login), the "Supabase only for login, one super admin, added later" line in the Second round's Architecture row, and the single-admin "sign-ups off" design in doc 05 §5.6.
+
+## Fourth round: look and layout (owner, 2026-12-15)
+
+Final; overrides the pastel look (decision 3 and its palette section) and the Third round's "Title and layout" row.
+
+| Topic | Decision |
+|---|---|
+| Mood | **Dark, warm and cozy, "before sunrise"**: for someone who has just woken up, nothing bright. Deep night indigo and plum, warmed by sunrise ambers, embers and roses, with sage and dusk-blue accents. Text is warm cream on dark (contrast checked by the axe scans) |
+| Welcome screen | **A "Lucky Little Day" title screen comes first**: a slow sunrise over hills, a time-of-day greeting, and three links into the tabs. It is not a tab, so there are still exactly three tabs |
+| Tabs | The three tabs sit **at the top**, under the title row, and keep their small line icons. Tap one to open that page |
+| Human feel | Fewer stock icons, no emoji. A warm serif display font (Fraunces, OFL, self-hosted) for titles; whimsical tab titles with an italic line above and a hand-drawn squiggle |
+| Logo and icon | The header logo is **sparkles** (matching "Small sparkles for your day"). The app icon is a **fortune cookie** under two sparkles |
+| Snow globe | Kept and loved; now a moonlit night scene inside the glass, with the answer on a dark glass disc and warm glitter |
+| Fortune cookie | Redrawn as a **folded crescent** (no two round lobes); it still cracks into two halves and the slip slides out |
 
 ## Findings that affect decisions (2026-12-15)
 

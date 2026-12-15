@@ -11,7 +11,7 @@ import { getAdvice } from "../lib/api/advice.ts";
 import { getSettings, reducedMotion } from "../lib/settings.ts";
 
 const MAX_PARTICLES = 110;
-const COLORS = ["#B9A8EE", "#F6B38E", "#8FD9BE", "#E2B45A", "#FFFFFF", "#D7CCF6", "#FFC9AE"];
+const COLORS = ["#F2B657", "#FFE3B0", "#E3793F", "#F6DDAF", "#FFFFFF", "#C9B6F2", "#9FD3B4"];
 type P = { x: number; y: number; vx: number; vy: number; r: number; c: string; star: boolean; rest: { x: number; y: number } };
 
 export class Stardust {

@@ -12,6 +12,7 @@ import { registerServiceWorker } from "./sw-register.ts";
 
 const TABS = ["globe", "cookie", "quests"] as const;
 type Tab = (typeof TABS)[number];
+type View = Tab | "home";
 const TITLES: Record<Tab, string> = { globe: "Stardust Globe", cookie: "Fortune Cookie", quests: "Micro Quests" };
 
 function applyMotionClass(): void { document.documentElement.classList.toggle("calm", reducedMotion()); }
@@ -20,16 +21,22 @@ onSettings(applyMotionClass);
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener?.("change", applyMotionClass);
 pruneOld(localDate());
 
-// --- Tabs (exactly three) ---
-function showTab(tab: Tab, focus: boolean): void {
-  for (const t of TABS) $(`#panel-${t}`).hidden = t !== tab;
-  for (const a of $$<HTMLAnchorElement>(".tab-bar a")) {
-    if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
-  }
-  document.title = `${TITLES[tab]} · Lucky Little Day`;
-  if (focus) $(`#h-${tab}`).focus({ preventScroll: false });
+// --- Welcome screen first, then exactly three tabs ---
+function greet(): void {
+  const h = new Date().getHours();
+  $("#greeting").textContent = h < 5 ? "Hello, night owl" : h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
 }
-const fromHash = (): Tab => (TABS as readonly string[]).includes(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : "globe";
+function showTab(view: View, focus: boolean): void {
+  $("#panel-home").hidden = view !== "home";
+  for (const t of TABS) $(`#panel-${t}`).hidden = t !== view;
+  for (const a of $$<HTMLAnchorElement>(".tab-bar a")) {
+    if (a.dataset.tab === view) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+  }
+  if (view === "home") greet();
+  document.title = view === "home" ? "Lucky Little Day" : `${TITLES[view]} · Lucky Little Day`;
+  if (focus) $(`#h-${view}`).focus({ preventScroll: false });
+}
+const fromHash = (): View => (TABS as readonly string[]).includes(location.hash.slice(1)) ? (location.hash.slice(1) as Tab) : "home";
 window.addEventListener("hashchange", () => { showTab(fromHash(), true); window.scrollTo({ top: 0 }); });
 showTab(fromHash(), false);
 

@@ -30,6 +30,10 @@ test.describe("app shell", () => {
     await mockApis(page);
     await page.goto("/");
     await expect(page.locator(".app-title")).toHaveText("Lucky Little Day");
+    // the welcome screen comes first: a big Lucky Little Day title, not a tab
+    await expect(page.getByRole("heading", { level: 1, name: "Lucky Little Day" })).toBeVisible();
+    await expect(page.locator("#panel-globe")).toBeHidden();
+    await page.screenshot({ path: `${SHOTS}/home-${info.project.name}.png` });
     const tabs = page.getByRole("navigation", { name: "Main" }).getByRole("link");
     await expect(tabs).toHaveCount(3);
     await expect(tabs).toHaveText(["Stardust Globe", "Fortune Cookie", "Micro Quests"]);
@@ -52,7 +56,7 @@ test.describe("app shell", () => {
 
   test("axe: no serious or critical issues on the tabs and pages", async ({ page }) => {
     await mockApis(page);
-    for (const path of ["/", "/#cookie", "/#quests", "/how-it-works/", "/resources/"]) {
+    for (const path of ["/", "/#globe", "/#cookie", "/#quests", "/how-it-works/", "/resources/"]) {
       await page.goto(path);
       await page.waitForTimeout(300);
       const r = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"]).analyze();
@@ -65,7 +69,7 @@ test.describe("app shell", () => {
 test.describe("Stardust Globe", () => {
   test("Shake button: stardust settles and the answer appears INSIDE the globe; question cleared", async ({ page }, info) => {
     await mockApis(page);
-    await page.goto("/");
+    await page.goto("/#globe");
     await page.screenshot({ path: `${SHOTS}/globe-before-${info.project.name}.png` });
     await page.getByLabel(/Your question/).fill("Will my plant grow?");
     await page.getByRole("button", { name: "Shake" }).click();
@@ -90,7 +94,7 @@ test.describe("Stardust Globe", () => {
   test("reduced motion: no wobble, answer fades in inside the globe", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await mockApis(page);
-    await page.goto("/");
+    await page.goto("/#globe");
     await page.getByRole("button", { name: "Shake" }).click();
     await expect(page.locator("#globe-disc")).toHaveClass(/show/, { timeout: 3000 });
     await expect(page.locator("#snowglobe")).not.toHaveClass(/wobble/);
@@ -99,7 +103,7 @@ test.describe("Stardust Globe", () => {
 
   test("a synthetic shake reveals an answer (sensor path)", async ({ page }) => {
     await mockApis(page);
-    await page.goto("/");
+    await page.goto("/#globe");
     await page.evaluate(() => {
       let t = 0;
       for (const x of [0, 25, -10, 25, -10]) {
@@ -196,7 +200,7 @@ test.describe("resilience", () => {
       test.setTimeout(60_000);
       const errors = trackErrors(page);
       await mockApis(page, mode);
-      await page.goto("/");
+      await page.goto("/#globe");
       await page.getByRole("button", { name: "Shake" }).click();
       await expect(page.locator("#globe-disc")).toHaveClass(/show/, { timeout: 12_000 });
       await expect(page.locator("#globe-advice")).not.toBeEmpty();

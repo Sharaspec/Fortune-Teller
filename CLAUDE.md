@@ -1,6 +1,6 @@
 # Lucky Little Day: team guide and house rules
 
-Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate **Agent Console** at `/agents` is for the `super_admin` role only. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and, in Phase 2 (postponed), **Supabase Auth** for optional accounts (Continue with Google only) and the `super_admin` role. The tabs never need an account. Phase 1, the three tabs, is what ships now: see `docs/10-build-plan.md`.
+Lucky Little Day is a cozy, dark-and-warm ("before sunrise"), installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate **Agent Console** at `/agents` is for the `super_admin` role only. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and, in Phase 2 (postponed), **Supabase Auth** for optional accounts (Continue with Google only) and the `super_admin` role. The tabs never need an account. Phase 1, the three tabs, is what ships now: see `docs/10-build-plan.md`.
 
 ## Start here
 - `docs/08-decisions.md`: the owner's decisions. **They override everything else**; later rounds override earlier ones (the "Third round" table, on accounts, is the latest).
@@ -21,7 +21,7 @@ Fourteen project subagents live in `.claude/agents/`. Each one preloads its skil
 | `free-api-integrator` | **Piper** | `sonnet` | Advice Slip, Useless Facts, Bored API: caching, filtering, backups |
 | `pwa-mobile-engineer` | **Milo** | `sonnet` | Installability, offline mode, shake detection |
 | `frontend-engineer` | **Fern** | `sonnet` | Builds the three tabs, storage, sharing, calendar link |
-| `ui-designer-apple-liquid-glass` | **Sable** | `sonnet` | Pastel Liquid-Glass-inspired visual design and motion |
+| `ui-designer-apple-liquid-glass` | **Sable** | `sonnet` | Cozy "before sunrise" visual design (Liquid-Glass-inspired) and motion |
 | `ux-designer-apple-hig` | **Wren** | `sonnet` | Flows, interaction and accessibility to Apple HIG standards; leads design |
 | `content-writer` | **Clover** | `sonnet` | Original, family-friendly answers, fortunes, quests and backup lists |
 | `agent-console-engineer` | **Otto** | `opus` | Claude API calls and GitHub commits from Netlify Functions |
