@@ -1,0 +1,35 @@
+{
+  "name": "lucky-little-day",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Lucky Little Day: a cozy-pastel PWA with three tabs (Stardust Globe, Fortune Cookie, Micro Quests) and an admin-only Agent Console.",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "build": "node scripts/build-agents-manifest.ts && tsc --noEmit -p tsconfig.json && vite build && node scripts/scan-dist-secrets.ts dist",
+    "build:e2e": "node scripts/build-agents-manifest.ts && vite build --mode e2e --outDir dist-e2e && node scripts/scan-dist-secrets.ts dist-e2e",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "check:content": "node scripts/check-content.ts",
+    "check:team": "node knowledge/agent-builder/examples/03-validate-team.ts",
+    "serve": "npx --yes netlify-cli@27 serve",
+    "netlify:dev": "npx --yes netlify-cli@27 dev"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^11.1.13",
+    "@supabase/supabase-js": "^2.120.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.3",
+    "@netlify/functions": "^7.0.0",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.10.0",
+    "jose": "^6.3.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}
