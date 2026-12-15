@@ -21,7 +21,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 15 | Agent write scope | **Content, docs and UI code** (functions, config, workflows, packages and agent files are always blocked) | Doc 05 §5.4 |
 | 16 | Budget | **Standard**: per UTC day, 200 chat messages, 20 jobs, **$5 estimated spend**, plus a monthly spend limit you set in the Anthropic Console. Claude API calls are never free | Doc 05 §5.7 |
 | 17 | Default model | **`claude-opus-5-5`** when an agent names none; otherwise each agent's own model | Doc 05 §5.1 |
-| 18 | Personality | **New `personality:` frontmatter line** in each agent file (check that Claude Code accepts the extra field) | Doc 05 §5.1 |
+| 18 | Personality | **New `personality:` frontmatter line** in each agent file (verified: Claude Code silently ignores unknown fields) | Doc 05 §5.1 |
 | 19 | Admin login | **Email + password only** (no MFA), with compensating controls (see below) | Doc 05 §5.6 |
 | 20 | GitHub access | **Fine-grained personal access token**, this repo only, rotate every ≤ 90 days | Doc 05 §5.5 |
 | 21 | Long jobs | **15-minute background jobs that pause and offer Continue** | Doc 05 §5.8 |

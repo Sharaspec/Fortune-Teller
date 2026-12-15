@@ -12,9 +12,9 @@ The Agent Console is an **admin-only page at `/agents`** in the deployed app, se
 
 ## 5.1 Listing agents
 
-Claude Code subagents are Markdown files with YAML frontmatter in `.claude/agents/`. Standard fields are `name`, `description`, `tools` and `model` (an alias: `sonnet`, `opus`, `haiku`, or `inherit`). The body is the agent's system prompt.
+Claude Code subagents are Markdown files with YAML frontmatter in `.claude/agents/`. Standard fields include `name`, `description`, `tools`, `model` (an alias: `sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit`) and `effort`. The body is the agent's system prompt.
 
-**Proposal:** add our own frontmatter field **`personality:`** (one short line, e.g. "Warm, precise, loves tiny details"). If it is missing, fall back to the first sentence of `description`. *Check that Claude Code accepts the extra field without warnings before relying on it.*
+**Proposal:** add our own frontmatter field **`personality:`** (one short line, e.g. "Warm, precise, loves tiny details"). If it is missing, fall back to the first sentence of `description`. *Checked: Claude Code "ignores a field it doesn't recognize without reporting an error" ([subagent docs](https://code.claude.com/docs/en/sub-agents)), so the extra field is safe.*
 
 The functions cannot read the repo's files at runtime, so a **build step** (`scripts/build-agents-manifest.ts`) parses `.claude/agents/*.md` into `netlify/functions/_generated/agents.json`, bundled into the functions with `included_files`:
 
@@ -33,6 +33,7 @@ The functions cannot read the repo's files at runtime, so a **build step** (`scr
 | `opus`, `inherit`, missing | `claude-opus-5-5` (default) | $4 / $20 |
 | `sonnet` | `claude-sonnet-5-5` | $2 / $10 |
 | `haiku` | `claude-haiku-5-5` | $0.10 / $0.50 (prompts ≤ 100K tokens) |
+| `fable` | `claude-fable-5-2` | $8 / $40 |
 | full ID (e.g. `claude-opus-5-5`) | used as-is if on an allow-list | |
 
 Keep the map in one file (`_shared/models.ts`) so a model upgrade is a single edit.
