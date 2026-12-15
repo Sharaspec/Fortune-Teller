@@ -20,7 +20,9 @@ export class Stardust {
   private raf = 0;
   private size = 0;
   private running: { start: number; resolve: () => void } | null = null;
-  constructor(private canvas: HTMLCanvasElement) {
+  private readonly canvas: HTMLCanvasElement;
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.resize();
     new ResizeObserver(() => this.resize()).observe(canvas);

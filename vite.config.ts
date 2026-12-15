@@ -9,11 +9,11 @@ function serviceWorker(): Plugin {
     apply: "build",
     generateBundle(_opts, bundle) {
       const files = Object.keys(bundle).filter((f) => !f.endsWith(".map") && f !== "sw.js");
-      const pages = ["/", "/how-it-works/", "/resources/"];
+      const pages = ["/", "/how-it-works/", "/resources/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
       const list = [...pages, ...files.map((f) => "/" + f.replace(/(^|\/)index\.html$/, "$1"))]
         .filter((v, i, a) => a.indexOf(v) === i && !v.endsWith(".html"));
       const version = Date.now().toString(36);
-      const src = readFileSync(resolve(__dirname, "src/sw-template.js"), "utf8")
+      const src = readFileSync(resolve(import.meta.dirname, "src/sw-template.js"), "utf8")
         .replace("__PRECACHE__", JSON.stringify(list))
         .replace("__VERSION__", version);
       this.emitFile({ type: "asset", fileName: "sw.js", source: src });
@@ -26,9 +26,9 @@ export default defineConfig({
     target: "es2022",
     rollupOptions: {
       input: {
-        main: resolve(__dirname, "index.html"),
-        howItWorks: resolve(__dirname, "how-it-works/index.html"),
-        resources: resolve(__dirname, "resources/index.html"),
+        main: resolve(import.meta.dirname, "index.html"),
+        howItWorks: resolve(import.meta.dirname, "how-it-works/index.html"),
+        resources: resolve(import.meta.dirname, "resources/index.html"),
       },
     },
   },

@@ -5,7 +5,8 @@ export class ShakeDetector {
   private jolts: number[] = [];
   private cooldownUntil = 0;
   private readonly threshold: number;
-  constructor(private onShake: () => void, threshold = 14) { this.threshold = threshold; }
+  private readonly onShake: () => void;
+  constructor(onShake: () => void, threshold = 14) { this.onShake = onShake; this.threshold = threshold; }
   feed(s: MotionSample): boolean {
     const prev = this.last; this.last = s;
     if (!prev || s.t < this.cooldownUntil) return false;
