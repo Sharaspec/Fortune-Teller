@@ -12,7 +12,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 6 | Habit limit | 7 (default kept) | Doc 01 §1.4 |
 | 7 | Habit stats | **Yes**, gentle counts ("4 of the last 7 days"), never a streak that resets | Doc 01 §1.4 |
 | 8 | Reminders | ~~Google Calendar link plus an `.ics` download~~ → **Google Calendar link only** (see Second round). Default time 9:00 local | Doc 01 §1.4 |
-| 9 | Names and trademark | Keep **Lucky Little Day** and **Stardust Globe**. **No trademark search** now (only if it ever goes commercial) | Doc 01 §1.5 |
+| 9 | Names and trademark | Keep **Lucky Little Day** (the app) and **Stardust Globe** (the first tab only; see Third round). **No trademark search** now (only if it ever goes commercial) | Doc 01 §1.5 |
 | 10 | Domain | **Free `*.netlify.app` address** | Doc 04 |
 | 11 | Privacy and disclaimer | Short "for entertainment only" notes plus a one-page privacy note (default kept) | Doc 01 |
 | 12 | Analytics | None (default kept) | Doc 04 |
@@ -22,7 +22,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 16 | Budget | **Standard**: per UTC day, 200 chat messages, 20 jobs, **$5 estimated spend**, plus a monthly spend limit you set in the Anthropic Console. Claude API calls are never free | Doc 05 §5.7 |
 | 17 | Default model | **`claude-opus-5-5`** when an agent names none; otherwise each agent's own model | Doc 05 §5.1 |
 | 18 | Personality | **New `personality:` frontmatter line** in each agent file (verified: Claude Code silently ignores unknown fields) | Doc 05 §5.1 |
-| 19 | Admin login | **Email + password only** (no MFA), with compensating controls (see below) | Doc 05 §5.6 |
+| 19 | Admin login | ~~Email + password only (no MFA)~~ → **Continue with Google only**, super_admin role, no MFA for now (see Third round) | Doc 05 §5.6 |
 | 20 | GitHub access | **Fine-grained personal access token**, this repo only, rotate every ≤ 90 days | Doc 05 §5.5 |
 | 21 | Long jobs | **15-minute background jobs that pause and offer Continue** | Doc 05 §5.8 |
 | 22 | Netlify plan | **Free** (credit-based). Background Functions are listed as available on credit-based Free plans | Doc 04 §4.5 |
@@ -88,6 +88,28 @@ These are final and override anything above.
 | Hosting | **Stay on the Netlify Free plan** for now |
 | GitHub access | **Fine-grained personal access token**, this repo only, **Contents: Read and write** + Metadata: Read, no Workflows, expiry ≤ 90 days |
 | Architecture | PWA on Netlify: static front end, Netlify Functions for the Claude and GitHub calls (plus the cached `/api/quests` proxy for the Bored API), Supabase only for login, added later |
+
+## Third round of decisions (owner, 2026-12-15)
+
+These are final and override anything above. The Second-round decisions were re-confirmed in this round, unchanged.
+
+| Topic | Decision |
+|---|---|
+| App name | The app's name and main title is **Lucky Little Day**. **Stardust Globe is only the name of the first tab**, never the app |
+| Title and layout | **"Lucky Little Day" title header** at the top of the app, with the three game tabs right below it. The title is part of the app shell, **not a fourth tab**: still exactly three tabs |
+| Tab names | Kept: **Stardust Globe**, **Fortune Cookie**, **Micro Quests** |
+| Shake alternative | The Stardust Globe always shows an on-screen **"Shake" button** that runs the same shake animation and reveal, for anyone who can't or doesn't want to shake the phone (the shake sensor is optional; WCAG 2.5.4) |
+| Accounts | **Optional** accounts with Supabase Auth. **The three tabs keep working with no account** |
+| Sign-in method | **Continue with Google only** (`signInWithOAuth`, provider `google`). **No email+password, so no sign-up, confirmation or forgot-password emails**: Supabase's built-in sender only reaches the project's own team at 2 emails/hour, and the owner wants no extra email-service account. Log out is included. Email+password can be added later with custom SMTP |
+| Google setup | **At launch.** The owner creates the Google Cloud OAuth client and consent screen with their existing Google account by following a step-by-step guide; the client ID and secret go into the Supabase dashboard only, never into the repo |
+| Roles | `public.profiles` linked to `auth.users`, `role` default `user`. RLS: people read only their own row and can never change their role. **super_admin** is granted only by the owner, by SQL in the Supabase dashboard |
+| Agent Console gate | Only **super_admin** can open `/agents`, chat or Approve. Every Netlify Function that uses Claude or GitHub checks the Supabase access token **and** the role on every request, failing closed before any Claude or GitHub call |
+| Supabase keys | **Only the project URL and the publishable key.** The secret key / service_role is never used anywhere, not even in functions |
+| Delete account | **In-app "Delete my account" button** in Settings, done by a database function for the signed-in user only (still no secret key). The privacy note says what we store (Google email and name, role) and how to delete it |
+| Admin MFA | **Not now** (recorded risk: the super_admin account is protected by Google sign-in only) |
+| Supabase pausing | **Accepted.** If the free project pauses after inactivity, login stops (the tabs keep working) and the owner restores it in the dashboard |
+
+**Superseded by the Third round:** decision 19 (email + password admin login), the "Supabase only for login, one super admin, added later" line in the Second round's Architecture row, and the single-admin "sign-ups off" design in doc 05 §5.6.
 
 ## Findings that affect decisions (2026-12-15)
 

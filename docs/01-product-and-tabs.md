@@ -26,6 +26,10 @@
 
 ---
 
+## 1.1b App layout: the Lucky Little Day title
+
+**Lucky Little Day** is the app's name and its main title. The top of the app is a **title header** with "Lucky Little Day" and a short tagline, and the three game tabs sit right below it: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. On a phone, the tab bar stays at the bottom and the title header scrolls away with the page. The title is part of the app shell, **not a fourth tab** (owner decision, Third round). An optional "Sign in with Google" entry sits in the header or Settings; it never blocks the tabs.
+
 ## 1.2 Tab 1: Stardust Globe
 
 **Flow.** The user types a question, or just thinks of one (the text field is optional). They then shake the phone or tap the globe. Glitter swirls and settles, then the globe shows:
@@ -40,7 +44,7 @@
 - Content rules: no health, money, legal, pregnancy or death predictions, and nothing that could read as pressure about a relationship.
 - Do not repeat the same answer twice in a row (keep the last 5 in memory).
 
-**Shake detection.** See [06-testing-and-accessibility.md](06-testing-and-accessibility.md) and [03-pwa-installability.md](03-pwa-installability.md). A visible **"Shake or tap"** button is always present, because shaking is optional and required for nobody (WCAG 2.5.4).
+**Shake detection.** See [06-testing-and-accessibility.md](06-testing-and-accessibility.md) and [03-pwa-installability.md](03-pwa-installability.md). A visible on-screen **"Shake" button** is always present and plays the same shake animation and reveal as shaking the phone, because shaking is optional and required for nobody (WCAG 2.5.4).
 
 **Privacy.** The question text never leaves the device. It is not sent to any API (Advice Slip gets no input from us) and **never stored**, not even on the device (owner decision). The field clears after each reveal.
 
