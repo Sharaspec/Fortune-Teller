@@ -71,7 +71,7 @@
  },
  {
   "id": "quest-0015",
-  "minutes": 5,
+  "minutes": 3,
   "text": "Doodle something for three minutes"
  },
  {
@@ -112,7 +112,7 @@
  {
   "id": "quest-0023",
   "minutes": 2,
-  "text": "Roll your shoulders back and fix your posture"
+  "text": "Roll your shoulders back and let them drop"
  },
  {
   "id": "quest-0024",
@@ -162,7 +162,7 @@
  {
   "id": "quest-0033",
   "minutes": 5,
-  "text": "Stretch your legs and touch your toes, slowly"
+  "text": "Stretch your legs, reaching as far as feels good"
  },
  {
   "id": "quest-0034",
@@ -217,7 +217,7 @@
  {
   "id": "quest-0044",
   "minutes": 5,
-  "text": "Try a gentle one-minute wall sit"
+  "text": "Try a one-minute wall sit, as gentle as you like"
  },
  {
   "id": "quest-0045",

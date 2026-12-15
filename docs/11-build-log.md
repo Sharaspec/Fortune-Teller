@@ -86,3 +86,9 @@ Handoffs:
 - **Phase 2 (cancelled for now):** Agents page, Google sign-in, `profiles` SQL, the super_admin gate, chat, proposals, diffs and Approve. Any started auth and console code was **removed from the build** (no placeholder screens, no unfinished buttons). The design stays in docs 05, 08 and 10.
 - **Iris's knowledge folder** (`knowledge/supabase-auth-engineer/`) is not written, so `node knowledge/agent-builder/examples/03-validate-team.ts` reports only that folder as missing.
 - **Backup fact sources** need a human check (`verifiedLive: false`).
+
+## Real agent review round (main session, 2026-12-15)
+After Phase 1, the main session started five real expert subagents in parallel to review the finished app, each writing its own findings to `docs/reviews/`: Sable (visual), Wren (flow and accessibility), Clover (content), Rook (security) and Tess (QA).
+- **Clover (content-writer)** finished: `docs/reviews/clover-content.md`, 14 findings. Applied: items 3, 4, 5, 7, 8, 10 and 14 (the money prediction in a grown-up fortune, "Ask again" lines too close to a Magic 8 Ball answer, "simply", posture wording, smell wording, gentler stretch quests, a doodle quest's minutes). Item 6: the mcp-api.netlify.app link was kept (owner-required) and given a label. Not applied: the 22 backup facts still need a person to open their sources (item 1); spelling consistency and list sizes are nice-to-haves.
+- **Sable, Wren, Rook and Tess** were stopped at their first step by the account's monthly spend limit and produced no findings.
+- After the fixes: content check passed, 17/17 unit tests, build + dist secret scan (0 secrets), 39/39 e2e.
