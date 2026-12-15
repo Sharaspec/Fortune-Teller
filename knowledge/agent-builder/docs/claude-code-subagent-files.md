@@ -28,5 +28,5 @@
 ## Our team rules (from the roster and CLAUDE.md)
 - 13 agents, names exactly as in `docs/expert-roster.md`.
 - Only `orchestrator` has `Agent(...)`; everyone else hands off through it.
-- Every agent has `personality`, `skills`, a "Before you answer" section (read `knowledge/<agent>/`), "Handoffs" and "In the Agent Console".
+- Every agent has a first name and model chosen per `docs/agent-brains.md` (`opus` only for orchestrator, software-architect, security-engineer, agent-console-engineer; `sonnet` for everyday engineering, design and writing; `haiku` for small, well-defined jobs), a "Who you are" section, `personality: "<Name> - …"`, `skills`, a "Before you answer" section (read `knowledge/<agent>/`), "Handoffs" and "In the Agent Console".
 - Validate after every change: [../examples/03-validate-team.ts](../examples/03-validate-team.ts).

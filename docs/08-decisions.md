@@ -26,6 +26,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 20 | GitHub access | **Fine-grained personal access token**, this repo only, rotate every ≤ 90 days | Doc 05 §5.5 |
 | 21 | Long jobs | **15-minute background jobs that pause and offer Continue** | Doc 05 §5.8 |
 | 22 | Netlify plan | **Free** (credit-based). Background Functions are listed as available on credit-based Free plans | Doc 04 §4.5 |
+| 23 | Agent brains | Each agent gets a **first name, a model and a personality** (owner, 2026-12-15). `opus` for hard reasoning and costly mistakes (orchestrator, software-architect, security-engineer, agent-console-engineer); `sonnet` for everyday engineering, design and writing (the other nine); `haiku` for small, well-defined jobs (none today). Designers stay **Sable** and **Wren** | [agent-brains.md](agent-brains.md) |
 
 ## Details for the decisions that changed the design
 

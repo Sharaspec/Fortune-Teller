@@ -12,6 +12,8 @@
  * - each agent's skills equal its row in docs/expert-roster.md ("Skills by agent")
  * - each agent has "Before you answer", "Handoffs"/routing and "In the Agent Console" sections
  * - each agent has knowledge/<agent>/docs and examples with at least 2 files each
+ * - brains: model is opus/sonnet/haiku; opus only for the four hard-reasoning agents; a unique first
+ *   name in `personality: "<Name> - …"`, a "Who you are" section naming it, and a matching row in docs/agent-brains.md
  *
  * Run: node knowledge/agent-builder/examples/03-validate-team.ts
  */
@@ -63,6 +65,9 @@ for (const d of skillDirs) {
 const agentFiles = readdirSync(new URL(".claude/agents/", root)).filter((f) => f.endsWith(".md"));
 const used = new Set<string>();
 let descChars = 0;
+const OPUS = new Set(["orchestrator", "software-architect", "security-engineer", "agent-console-engineer"]);
+const brainsDoc = read("docs/agent-brains.md");
+const names = new Map<string, string>();
 for (const f of agentFiles) {
   const text = read(`.claude/agents/${f}`);
   const fm = frontmatter(text);
@@ -84,17 +89,30 @@ for (const f of agentFiles) {
   if (!text.includes("## Before you answer")) problems.push(`${name}: missing "Before you answer"`);
   if (!/## (Handoffs|How you run the team)/.test(text)) problems.push(`${name}: missing handoff/routing section`);
   if (!text.includes("## In the Agent Console")) problems.push(`${name}: missing "In the Agent Console"`);
+  const model = String(fm.model);
+  if (!["opus", "sonnet", "haiku"].includes(model)) problems.push(`${name}: model ${model} is not opus/sonnet/haiku`);
+  if ((model === "opus") !== OPUS.has(name)) problems.push(`${name}: opus is only for ${[...OPUS].join(", ")}`);
+  const first = String(fm.personality).match(/^([A-Z][a-z]+) - \S/)?.[1];
+  if (!first) problems.push(`${name}: personality must start with "<First name> - "`);
+  else {
+    if (names.has(first)) problems.push(`${name}: name ${first} already used by ${names.get(first)}`);
+    names.set(first, name);
+    if (!text.includes(`## Who you are\nYour name is **${first}**`)) problems.push(`${name}: "Who you are" must name ${first}`);
+    if (!brainsDoc.includes(`| \`${name}\` | **${first}** | \`${model}\``)) problems.push(`${name}: docs/agent-brains.md row does not match (${first}, ${model})`);
+  }
   for (const sub of ["docs", "examples"]) {
     const dir = new URL(`knowledge/${name}/${sub}/`, root);
     const n = existsSync(dir) ? readdirSync(dir).filter((x) => !x.startsWith(".")).length : 0;
     if (n < 2) problems.push(`${name}: knowledge/${name}/${sub} has ${n} files (need ≥ 2)`);
   }
 }
+if (names.get("Sable") !== "ui-designer-apple-liquid-glass" || names.get("Wren") !== "ux-designer-apple-hig") problems.push("designers must stay Sable (UI) and Wren (UX)");
 if (agentFiles.length !== Object.keys(wantById).length) problems.push(`agents: ${agentFiles.length} files vs ${Object.keys(wantById).length} in the roster`);
 for (const s of skillDirs) if (!used.has(s)) problems.push(`skill ${s} is not used by any agent`);
 const approxTokens = Math.round(descChars / 4);
 if (approxTokens > 15000) problems.push(`agent descriptions ≈ ${approxTokens} tokens (> 15,000 warning)`);
 
 assert.deepEqual(problems, [], problems.join("\n"));
+console.log(`names: ${[...names.keys()].join(", ")}`);
 console.log(`${agentFiles.length} agents, ${skillDirs.length} skills; descriptions ≈ ${approxTokens} tokens (limit 15,000)`);
 console.log("03-validate-team: all checks passed");

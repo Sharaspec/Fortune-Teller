@@ -18,6 +18,7 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 | 8 | [08-decisions.md](08-decisions.md) | **Owner decisions.** These override earlier defaults |
 | 9 | [09-agent-team.md](09-agent-team.md) | First draft: the nine agents in `.claude/agents/`: roles, models, personalities, how they work together |
 | ★ | [../knowledge/](../knowledge/) | **Agent knowledge folders:** one per agent, with official-doc notes (source link + retrieval date) and checked worked examples; each folder's `README.md` says how to run them |
+| ★ | [agent-brains.md](agent-brains.md) | **Agent brains:** each agent's first name, model, why that model, personality and knowledge folder |
 | ★ | [expert-roster.md](expert-roster.md) | **Expert roster (current):** 13 agents incl. orchestrator, agent-builder, Sable and Wren; one-line jobs; 31 skills and which agents share them. Built as `.claude/agents/` and `.claude/skills/`; team rules in `/CLAUDE.md` |
 
 ## Key decisions at a glance

@@ -4,28 +4,29 @@ Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **e
 
 ## Start here
 - `docs/08-decisions.md`: the owner's decisions. **They override everything else**; the "Second round" table is final.
+- `docs/agent-brains.md`: each agent's name, model, why, personality and knowledge folder.
 - `docs/expert-roster.md`: the 13 agents, their jobs, the 31 skills and who shares them.
 - `docs/README.md`: index of the design docs (product, APIs, PWA, architecture, Agent Console, testing).
 - `knowledge/<agent>/`: each agent's own reference shelf: `docs/` (notes from official documentation, each with its source link and retrieval date) and `examples/` (small worked examples that were run and pass). Every agent's "Before you answer" section tells it to read its whole folder first and prefer it over memory.
 
 ## The team
-Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field, and reads its `knowledge/<agent>/` folder before answering.
+Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field, and reads its `knowledge/<agent>/` folder before answering. Each agent has a first name, a model chosen for its job (opus for hard reasoning and costly mistakes, sonnet for everyday engineering, design and writing, haiku for small well-defined jobs) and a personality: see `docs/agent-brains.md`.
 
-| Agent | Job |
-|---|---|
-| `orchestrator` | Runs the team: plans, starts the experts, routes handoffs, signs off |
-| `agent-builder` | The meta agent: builds and improves the agents and skills |
-| `software-architect` | System design and boundaries; leads the build phase |
-| `free-api-integrator` | Advice Slip, Useless Facts, Bored API: caching, filtering, backups |
-| `pwa-mobile-engineer` | Installability, offline mode, shake detection |
-| `frontend-engineer` | Builds the three tabs, storage, sharing, calendar link |
-| `ui-designer-apple-liquid-glass` (**Sable**) | Pastel Liquid-Glass-inspired visual design and motion |
-| `ux-designer-apple-hig` (**Wren**) | Flows, interaction and accessibility to Apple HIG standards; leads design |
-| `content-writer` | Original, family-friendly answers, fortunes, quests and backup lists |
-| `agent-console-engineer` | Claude API calls and GitHub commits from Netlify Functions |
-| `netlify-engineer` | Netlify config, Functions settings, env vars, headers, deploys; leads deploy |
-| `security-engineer` | Threat models, security tests and reviews; signs off the console |
-| `qa-engineer` | Tests, accessibility checks and release checks; leads test |
+| Agent | Name | Model | Job |
+|---|---|---|---|
+| `orchestrator` | **Juniper** | `opus` | Runs the team: plans, starts the experts, routes handoffs, signs off |
+| `agent-builder` | **Ada** | `sonnet` | The meta agent: builds and improves the agents and skills |
+| `software-architect` | **Linden** | `opus` | System design and boundaries; leads the build phase |
+| `free-api-integrator` | **Piper** | `sonnet` | Advice Slip, Useless Facts, Bored API: caching, filtering, backups |
+| `pwa-mobile-engineer` | **Milo** | `sonnet` | Installability, offline mode, shake detection |
+| `frontend-engineer` | **Fern** | `sonnet` | Builds the three tabs, storage, sharing, calendar link |
+| `ui-designer-apple-liquid-glass` | **Sable** | `sonnet` | Pastel Liquid-Glass-inspired visual design and motion |
+| `ux-designer-apple-hig` | **Wren** | `sonnet` | Flows, interaction and accessibility to Apple HIG standards; leads design |
+| `content-writer` | **Clover** | `sonnet` | Original, family-friendly answers, fortunes, quests and backup lists |
+| `agent-console-engineer` | **Otto** | `opus` | Claude API calls and GitHub commits from Netlify Functions |
+| `netlify-engineer` | **Nell** | `sonnet` | Netlify config, Functions settings, env vars, headers, deploys; leads deploy |
+| `security-engineer` | **Rook** | `opus` | Threat models, security tests and reviews; signs off the console |
+| `qa-engineer` | **Tess** | `sonnet` | Tests, accessibility checks and release checks; leads test |
 
 ## How the team works
 - **The orchestrator runs the experts, in parallel.** For any multi-step request, start with `orchestrator` (in a session, ask Claude to use it, or start Claude Code as it with `claude --agent orchestrator`). It splits the goal into waves and starts every independent expert in the same message, so they work at the same time. It never puts two experts on the same file in one wave.

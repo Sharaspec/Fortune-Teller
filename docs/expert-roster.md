@@ -10,21 +10,23 @@ This roster has **12 required agents** (exact names as given) and **1 added agen
 
 ## 1. The roster
 
-| # | Agent | Persona | One-line job | Status |
+Names, models and personalities are listed in [agent-brains.md](agent-brains.md).
+
+| # | Agent | Name | One-line job | Status |
 |---|---|---|---|---|
-| 1 | `orchestrator` | — | Runs the team: turns the owner's goals into a plan, assigns work, tracks decisions and signs off each milestone. | Required |
-| 2 | `agent-builder` | — | The meta agent: writes, tests and improves every agent file in `.claude/agents/`, including its own. | Required |
-| 3 | `software-architect` | — | Owns the system design (static site, Functions, Blobs, later Supabase), its boundaries and its decision records. | Required |
-| 4 | `free-api-integrator` | — | Connects Advice Slip, Useless Facts and the Bored API with timeouts, caching, content filters and backup lists. | Required |
-| 5 | `pwa-mobile-engineer` | — | Makes the app installable on iPhone and Android, work offline, and react to a shake (with a tap fallback). | Required |
-| 6 | `security-engineer` | — | Threat-models and reviews everything sensitive: secrets, auth, the path allow-list, CSP and prompt injection. | Required |
-| 7 | `agent-console-engineer` | — | Builds the admin Agent Console: Claude API chat and jobs, and approved GitHub commits, from Netlify Functions. | Required |
+| 1 | `orchestrator` | **Juniper** | Runs the team: turns the owner's goals into a plan, assigns work, tracks decisions and signs off each milestone. | Required |
+| 2 | `agent-builder` | **Ada** | The meta agent: writes, tests and improves every agent file in `.claude/agents/`, including its own. | Required |
+| 3 | `software-architect` | **Linden** | Owns the system design (static site, Functions, Blobs, later Supabase), its boundaries and its decision records. | Required |
+| 4 | `free-api-integrator` | **Piper** | Connects Advice Slip, Useless Facts and the Bored API with timeouts, caching, content filters and backup lists. | Required |
+| 5 | `pwa-mobile-engineer` | **Milo** | Makes the app installable on iPhone and Android, work offline, and react to a shake (with a tap fallback). | Required |
+| 6 | `security-engineer` | **Rook** | Threat-models and reviews everything sensitive: secrets, auth, the path allow-list, CSP and prompt injection. | Required |
+| 7 | `agent-console-engineer` | **Otto** | Builds the admin Agent Console: Claude API chat and jobs, and approved GitHub commits, from Netlify Functions. | Required |
 | 8 | `ui-designer-apple-liquid-glass` | **Sable** | Designs the visual layer: pastel Liquid-Glass-inspired materials, the Stardust Globe, the cookie, icons and motion. | Required |
 | 9 | `ux-designer-apple-hig` | **Wren** | Designs the flows and interactions to Apple Human Interface Guidelines standards, with accessibility and no-pressure habits built in. | Required |
-| 10 | `content-writer` | — | Writes all original, family-friendly globe answers, cookie fortunes, quests, backup lists and microcopy, plus the separate opt-in grown-up lists. | Required |
-| 11 | `qa-engineer` | — | Proves it works: unit, end-to-end, offline, device-emulation and accessibility tests, and release checks. | Required |
-| 12 | `netlify-engineer` | — | Owns the Netlify side: build and deploy config, Functions settings and limits, env vars, headers, Blobs, previews and rollbacks. | Required |
-| 13 | `frontend-engineer` | — | Builds the three tabs in TypeScript: screens, animations, on-device storage, sharing and the calendar link. | **Added** |
+| 10 | `content-writer` | **Clover** | Writes all original, family-friendly globe answers, cookie fortunes, quests, backup lists and microcopy, plus the separate opt-in grown-up lists. | Required |
+| 11 | `qa-engineer` | **Tess** | Proves it works: unit, end-to-end, offline, device-emulation and accessibility tests, and release checks. | Required |
+| 12 | `netlify-engineer` | **Nell** | Owns the Netlify side: build and deploy config, Functions settings and limits, env vars, headers, Blobs, previews and rollbacks. | Required |
+| 13 | `frontend-engineer` | **Fern** | Builds the three tabs in TypeScript: screens, animations, on-device storage, sharing and the calendar link. | **Added** |
 
 ### Why `frontend-engineer` is added
 No required role implements the app's screens. The designers specify them; `pwa-mobile-engineer` owns install, offline and the shake sensor; `free-api-integrator` owns data. Someone must build the tab UIs, the glitter canvas, the cookie flip, the Micro Quests lists, Done/Skip/Undo, habit dates, sharing and the Google Calendar link. That is a full-time engineering role.
