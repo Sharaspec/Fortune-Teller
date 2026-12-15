@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#DCD3F5" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+  <script type="module" src="/src/pages/static-page.ts"></script>
+  <meta name="description" content="Every link Lucky Little Day relies on: the free APIs, official documentation and the source code." />
+  <title>Resources · Lucky Little Day</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="app-header">
+    <a class="brand" href="/" aria-label="Lucky Little Day, home">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="17" r="12" fill="#EFE9FB" stroke="#B9A8EE" stroke-width="2"/><path d="M11 31h18l-2 6H13z" fill="#E7B48C"/><circle cx="16" cy="13" r="1.6" fill="#F6B38E"/><circle cx="23" cy="19" r="1.4" fill="#8FD9BE"/><circle cx="20" cy="12" r="1.2" fill="#C9963A"/></svg>
+      <span class="brand-text"><span class="app-title">Lucky Little Day</span><span class="tagline">Small sparkles for your day</span></span>
+    </a>
+  </header>
+  <main id="main" class="page">
+    <a class="back-link" href="/">← Back to the app</a>
+    <h1>Resources</h1>
+    <p>Everything this app relies on, with thanks.</p>
+    <section class="card" aria-labelledby="h-apis">
+      <h2 id="h-apis">The three free APIs</h2>
+      <ul>
+        <li><a href="https://api.adviceslip.com/">Advice Slip JSON API</a>: advice under the globe's answer.</li>
+        <li><a href="https://uselessfacts.jsph.pl/">Useless Facts API</a>: fun facts on the back of the cookie slip.</li>
+        <li><a href="https://bored-api.appbrewery.com/">Bored API (App Brewery)</a>: ideas for quick quests.</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-code">
+      <h2 id="h-code">Source code and tools</h2>
+      <ul>
+        <li><a href="https://github.com/sharaspec/fortune-teller">Lucky Little Day on GitHub</a></li>
+        <li><a href="https://mcp-api.netlify.app/">mcp-api.netlify.app</a></li>
+        <li><a href="https://docs.netlify.com/">Netlify documentation</a>: <a href="https://docs.netlify.com/build/functions/overview/">Functions</a>, <a href="https://docs.netlify.com/build/data-and-storage/netlify-blobs/">Blobs</a>, <a href="https://docs.netlify.com/manage/routing/headers/">custom headers</a>, <a href="https://docs.netlify.com/manage/security/secure-access-to-sites/rate-limiting/">rate limiting</a></li>
+        <li><a href="https://vite.dev/">Vite</a>, <a href="https://www.typescriptlang.org/docs/">TypeScript</a>, <a href="https://vitest.dev/">Vitest</a>, <a href="https://playwright.dev/">Playwright</a> and <a href="https://github.com/dequelabs/axe-core">axe-core</a></li>
+        <li><a href="https://code.claude.com/docs/en/sub-agents">Claude Code subagents</a> and <a href="https://code.claude.com/docs/en/skills">skills</a>: how the team that builds this app is organised</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-web">
+      <h2 id="h-web">Web platform guides</h2>
+      <ul>
+        <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps">Progressive web apps</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API">Service Worker API</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/Manifest">Web app manifest</a></li>
+        <li>MDN: <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/devicemotion_event">devicemotion</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Navigator/share">Web Share</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Clipboard/writeText">Clipboard</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/API/Window/localStorage">localStorage</a>, <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP">Content Security Policy</a></li>
+        <li><a href="https://www.w3.org/TR/WCAG22/">WCAG 2.2</a>, including <a href="https://www.w3.org/WAI/WCAG22/Understanding/motion-actuation.html">2.5.4 Motion Actuation</a></li>
+        <li><a href="https://developer.apple.com/design/human-interface-guidelines/">Apple Human Interface Guidelines</a>, our design inspiration (no Apple assets are used)</li>
+        <li><a href="https://calendar.google.com/">Google Calendar</a>: the “Add to Google Calendar” link only opens it</li>
+      </ul>
+    </section>
+    <section class="card" aria-labelledby="h-orig">
+      <h2 id="h-orig">Our own writing</h2>
+      <p>All globe answers, fortunes, quests, tips and backup advice are original writing by the Lucky Little Day team. The snow globe, cookie and icons are drawn in our own SVG and CSS.</p>
+    </section>
+  </main>
+  <footer class="app-footer"><a href="/">Back to the app</a><span aria-hidden="true">·</span><a href="/how-it-works/">How it works</a><span aria-hidden="true">·</span><a href="/resources/">Resources</a></footer>
+</body>
+</html>
