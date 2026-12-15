@@ -1,0 +1,34 @@
+# Lucky Little Day: research and design docs
+
+Context for the team of expert agents that will build **Lucky Little Day**: an installable, mobile-first web app (PWA) on Netlify with three tabs (**Stardust Globe**, **Fortune Cookie**, **Micro Quests**) and an admin-only **Agent Console**.
+
+**Status:** research only. No app code yet. Research done on 2026-12-15 from the official docs listed in each file, plus live calls to the three APIs.
+
+## Index
+
+| # | File | What it covers |
+|---|---|---|
+| 1 | [01-product-and-tabs.md](01-product-and-tabs.md) | Use case; design of each tab; fun without pressure; filtering facts; picking minute-sized quests; daily tip; calendar link; to-do and habits; name check |
+| 2 | [02-apis.md](02-apis.md) | Advice Slip, Useless Facts and Bored API: endpoints, live findings, limits, CORS, browser vs. function, backup lists |
+| 3 | [03-pwa-installability.md](03-pwa-installability.md) | What makes it installable on iPhone and Android; manifest; service worker; iOS motion permission; when Capacitor would be needed |
+| 4 | [04-architecture.md](04-architecture.md) | Static Netlify site + Functions; stack; repo layout; Netlify limits; environment variables; deploys |
+| 5 | [05-agent-console.md](05-agent-console.md) | Agent list, chat, code proposals with Approve, path allow-list, GitHub token, Supabase admin login, rate limits, long jobs, threat model |
+| 6 | [06-testing-and-accessibility.md](06-testing-and-accessibility.md) | Tap alternative to shaking, reduced motion, screen reader announcements, unit/e2e/a11y test plan |
+| 7 | [07-open-questions.md](07-open-questions.md) | Decisions for the owner, each with a default |
+
+## Key decisions at a glance
+
+1. **The public tabs never call Claude, need no account and send no email.** All progress stays on the device (`localStorage`, per-local-date keys).
+2. **Entertainment only.** A disclaimer appears on every reveal and on the About screen. Globe answers and fortunes are **our own original lists**, with nothing from the Magic 8 Ball (name, look or stock answers).
+3. **API calls:** Advice Slip and Useless Facts are called **directly from the browser** (both send `Access-Control-Allow-Origin: *`). The **Bored API has no CORS header and a 100 requests / 15 min per-IP limit**, so it goes through one Netlify Function that **caches the whole catalogue** (181 activities, ~70 quick solo ones after filtering) for a day.
+4. **Every API has a bundled backup list**, a 4 s timeout, and silent fallback.
+5. **Useless Facts content is risky** (adult, false and garbled items were found live), so it runs through a filter, is labeled "not checked", and falls back to our checked facts.
+6. **PWA, not native.** The manifest, icons, HTTPS and service worker cover both platforms. iOS needs a "Share → Add to Home Screen" hint and a tap-triggered motion permission. Capacitor only if app-store presence or native reminders become goals.
+7. **Agent Console** (`/agents`): admin-only (one Supabase user, sign-ups off). Claude is called only from Functions, with keys in Functions-scoped env vars. Agents **propose**; a person **approves**; one atomic commit to GitHub triggers a Netlify deploy. A strict path allow-list keeps `netlify/**`, config, workflows, package files and `.claude/**` out of reach. Rate limits and spend caps come in layers. Chat streams within the **60 s** sync limit; bigger jobs run in **15-minute background functions** with progress in Netlify Blobs.
+8. **Until Supabase login exists, all agent endpoints are switched off** (`AGENT_CONSOLE_ENABLED=false`).
+9. **Accessibility:** shaking always has a tap or keyboard alternative (WCAG 2.5.4), reduced motion swaps animations for fades, and reveals are announced through a polite live region.
+
+## Doc conventions for agents
+- Treat these docs as the current agreed design. If you change a decision, update the relevant file in the same change and note why.
+- Facts marked "live finding" were observed on 2026-12-15 and may drift. The nightly contract test (doc 06) is how we notice.
+- Never put secrets in docs, code or commits.
