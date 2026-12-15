@@ -63,8 +63,24 @@ Handoffs:
 | Clover | Lists and pages | The content check passes. Backup fact sources could **not** be opened from this session (hosts blocked), so each fact is marked `verifiedLive: false` | Open item for a person before launch |
 | Tess (`qa-engineer`) | Unit and e2e | See "Checks" | — |
 
-## Checks (filled in as they ran)
-See the summary at the end of this file.
+## Checks (Tess, Nell and Rook's checklists, run by Juniper)
+| Check | Result |
+|---|---|
+| `npm run build` (typecheck + Vite build + `dist/` secret scan) | ✅ 0 type errors; 15.8 KB gzipped app JS; **0 secrets in 14 files** |
+| `npm test` (Vitest) | ✅ **17/17** (storage and dates across DST, tip of the day, lucky number 1–99, Advice Slip parser, fact filter, quest filter, calendar link, list parser, gentle habit stats, shake detector, secret scan, content rules) |
+| `npm run check:content` | ✅ 62 globe answers, 64 fortunes, 45 quests, 30 advice, 31 tips, 22 facts, 15 + 20 grown-up |
+| `npm run e2e -- --trace off` (Playwright Chromium, emulated iPhone 13, Pixel 7 and a 1280×800 laptop) | ✅ **39/39** (13 tests × 3 devices): title header and exactly three tabs, no sideways scroll, no console errors; axe (WCAG 2.2 AA tags) 0 serious or critical on all tabs and pages; Shake button puts the answer **inside the globe's dome**, question cleared and never stored; reduced motion (no wobble, fade); synthetic device shake; cookie breaks on tap and on Enter, front = fortune, back = fact + lucky number 1–99, New cookie; share with copy fallback; quests Done/Undo/Skip, list, habits persisted across reload; **every API at 500, timeout and garbage** still shows content and no error; **offline** after first visit |
+| Screenshots for the owner | `docs/screenshots/` (globe before and after on iPhone; globe after on laptop; cookie before, after and back on iPhone; cookie after on laptop) |
+| `netlify serve` (Netlify CLI 27, local) | ✅ `/`, `/how-it-works/`, `/resources/`, `/sw.js`, manifest and icons 200; CSP and security headers present; `/api/quests` 200 with **71 live Bored quests** and CDN cache headers; browser smoke test: live advice and fact, 3 quests, service worker active, **0 console errors**. Sandbox-only workarounds, not needed on Netlify: Deno from npm on PATH (the CLI's Deno download was blocked) and `--use-openssl-ca` removed from `NODE_OPTIONS` |
+| Repo secret scan (`knowledge/security-engineer/examples/02-secret-scan.ts`) | ✅ 217 tracked files, 0 secrets |
+| Agent and skill YAML frontmatter | ✅ 47 files parse |
+| Team validator (`knowledge/agent-builder/examples/03-validate-team.ts`) | ❌ only `knowledge/supabase-auth-engineer/` is missing (Phase 2, cancelled for now). Everything else passes |
+
+### Bugs the checks found, and the fixes
+1. **Duplicate id `toast`** (the cookie's SVG gradient vs the Undo toast): Undo never showed. Renamed the gradient to `cookie-toast`.
+2. **Shake sensor off on Android Chrome:** Chrome now exposes `DeviceMotionEvent.requestPermission`, so it was treated like iOS. The listener is now always attached when the setting is on; permission is asked from the settings switch or the first Shake tap.
+3. **Service worker never installed:** two empty page chunks were in the precache list (404), so `addAll` failed. Empty chunks are filtered out, and install tolerates a missing file.
+4. **axe `label-content-name-mismatch`** on the brand link: removed the `aria-label` (the visible text names it).
 
 ## Not done / moved
 - **Phase 2 (cancelled for now):** Agents page, Google sign-in, `profiles` SQL, the super_admin gate, chat, proposals, diffs and Approve. Any started auth and console code was **removed from the build** (no placeholder screens, no unfinished buttons). The design stays in docs 05, 08 and 10.

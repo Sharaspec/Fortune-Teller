@@ -4,7 +4,7 @@ const CACHE = `lld-${VERSION}`;
 const PRECACHE = __PRECACHE__;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(PRECACHE)));
+  e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRECACHE.map((u) => c.add(u).catch(() => undefined)))));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil((async () => {

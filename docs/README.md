@@ -2,7 +2,7 @@
 
 Context for the team of expert agents that will build **Lucky Little Day**: an installable, mobile-first web app (PWA) on Netlify with three tabs (**Stardust Globe**, **Fortune Cookie**, **Micro Quests**) and an admin-only **Agent Console**.
 
-**Status:** research only. No app code yet. Research done on 2026-12-15 from the official docs listed in each file, plus live calls to the three APIs.
+**Status:** Phase 1 (the three tabs, pages, PWA, tests) is built; see [10-build-plan.md](10-build-plan.md). The Agents page is future work. Research done on 2026-12-15 from the official docs listed in each file, plus live calls to the three APIs.
 
 ## Index
 
@@ -17,6 +17,8 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 | 7 | [07-open-questions.md](07-open-questions.md) | Questions for the owner, each with a default (now answered) |
 | 8 | [08-decisions.md](08-decisions.md) | **Owner decisions.** These override earlier defaults |
 | 9 | [09-agent-team.md](09-agent-team.md) | First draft: the nine agents in `.claude/agents/`: roles, models, personalities, how they work together |
+| 10 | [10-build-plan.md](10-build-plan.md) | **Build plan:** Phase 1 (the app, shipped) and Phase 2 (Agents page, future work) |
+| 11 | [11-build-log.md](11-build-log.md) | **Build log:** waves, handoffs, reviews and checks for the Phase 1 build; [screenshots](screenshots/) of the globe and cookie |
 | ★ | [../knowledge/](../knowledge/) | **Agent knowledge folders:** one per agent, with official-doc notes (source link + retrieval date) and checked worked examples; each folder's `README.md` says how to run them |
 | ★ | [agent-brains.md](agent-brains.md) | **Agent brains:** each agent's first name, model, why that model, personality and knowledge folder |
 | ★ | [expert-roster.md](expert-roster.md) | **Expert roster (current):** 13 agents incl. orchestrator, agent-builder, Sable and Wren; one-line jobs; 31 skills and which agents share them. Built as `.claude/agents/` and `.claude/skills/`; team rules in `/CLAUDE.md` |

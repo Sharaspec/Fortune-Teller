@@ -1,7 +1,7 @@
 import "../styles/app.css";
 import { $, $$ } from "../lib/dom.ts";
 import { getSettings, onSettings, reducedMotion, setSettings } from "../lib/settings.ts";
-import { localDate, pruneOld } from "../lib/storage.ts";
+import { load, localDate, pruneOld, save } from "../lib/storage.ts";
 import { listenForShake, motionNeedsPermission, requestMotionPermission } from "../lib/shake.ts";
 import { forgetRecent } from "../lib/random.ts";
 import { initGlobe } from "../tabs/globe.ts";
@@ -38,12 +38,19 @@ let shakeHandler: () => void = () => {};
 let stopShake = () => {};
 function updateShakeListener(): void {
   stopShake();
-  stopShake = getSettings().shakeSensor && !motionNeedsPermission() ? listenForShake(() => shakeHandler()) : () => {};
+  stopShake = getSettings().shakeSensor ? listenForShake(() => shakeHandler()) : () => {};
 }
 initGlobe({ onShakeRegister: (fn) => { shakeHandler = fn; } });
 initCookie();
 initQuests();
 updateShakeListener();
+// iPhone/iPad: motion permission can only be asked inside a tap. Ask once, on the first Shake tap.
+$("#globe-shake").addEventListener("click", () => {
+  if (getSettings().shakeSensor && motionNeedsPermission() && !load("motion-asked", false)) {
+    save("motion-asked", true);
+    void requestMotionPermission();
+  }
+});
 
 // --- Menu and settings ---
 const sheet = $<HTMLDialogElement>("#menu-sheet");
@@ -52,21 +59,19 @@ sheet.querySelector("[data-close]")!.addEventListener("click", () => sheet.close
 sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
 const shakeBox = $<HTMLInputElement>("#set-shake"), calmBox = $<HTMLInputElement>("#set-calm"), grownBox = $<HTMLInputElement>("#set-grownup");
 const shakeNote = $("#shake-note");
-let iosMotionGranted = false;
 function syncBoxes(): void {
   const s = getSettings();
-  shakeBox.checked = s.shakeSensor && (!motionNeedsPermission() || iosMotionGranted);
+  shakeBox.checked = s.shakeSensor;
   calmBox.checked = s.calmMotion; grownBox.checked = s.grownUp;
   shakeNote.textContent = typeof DeviceMotionEvent === "undefined" ? "This device has no motion sensor. The Shake button works the same." : "The Shake button always works too.";
 }
 shakeBox.addEventListener("change", async () => {
   if (shakeBox.checked && motionNeedsPermission()) {
-    iosMotionGranted = await requestMotionPermission(); // iOS asks only inside a tap
-    if (!iosMotionGranted) { shakeBox.checked = false; shakeNote.textContent = "Motion access was not allowed. You can change that in Settings, or just use the Shake button."; return; }
-    stopShake(); stopShake = listenForShake(() => shakeHandler());
+    const ok = await requestMotionPermission(); // iOS asks only inside a tap
+    if (!ok) { shakeBox.checked = false; shakeNote.textContent = "Motion access was not allowed. You can change that in your browser settings, or just use the Shake button."; return; }
   }
   setSettings({ shakeSensor: shakeBox.checked });
-  if (!motionNeedsPermission()) updateShakeListener(); else if (!shakeBox.checked) stopShake();
+  updateShakeListener();
 });
 calmBox.addEventListener("change", () => setSettings({ calmMotion: calmBox.checked }));
 grownBox.addEventListener("change", async () => {

@@ -52,10 +52,12 @@
 
 ## 1.3 Tab 2: Fortune Cookie
 
-**Flow.** Tap the cookie, and it cracks into two halves with a crumb burst. A paper slip slides out.
+**Look (owner decision, third round).** The tab shows a recognisable, golden-toasted **fortune cookie** (the classic folded shape with two lobes and a centre fold), drawn in our own SVG and CSS with no image assets.
+
+**Flow.** Tap or click the cookie (or press Enter or Space on it). It wobbles, cracks into two halves that fall apart with a few crumbs, and a paper slip slides out from between them.
 - **Front of the slip:** a fortune from our original list.
-- **Back of the slip** (tap "Flip" or swipe): a **fun fact** from the Useless Facts API, or our backup list.
-- A "lucky little number" (1–99) on the front, labeled for fun (owner decision).
+- **Back of the slip** (the "Flip" button or a tap on the slip): a **fun fact** from the Useless Facts API (filtered, labelled "just for fun, not checked"), or our backup list, **and the lucky number** (1–99, for fun). ~~Lucky number on the front~~: moved to the back (owner, third round).
+- **New cookie** puts a whole cookie back. Reduced motion: no wobble or break animation, just a cross-fade to the open halves with the slip showing.
 
 **Write your own fortune.** A small composer (max ~140 characters) shows the user's text on a slip in the same style. **Share** uses the Web Share API (`navigator.share({ text, url })`), with a "Copy" fallback for browsers without it. Nothing goes to our server.
 - Share text plus the app URL only. Do **not** put user-written text in a URL query string that our site renders, because that would let anyone show arbitrary text on our domain.

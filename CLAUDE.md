@@ -1,6 +1,6 @@
 # Lucky Little Day: team guide and house rules
 
-Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate **Agent Console** at `/agents` is for the `super_admin` role only. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and **Supabase Auth** for optional public accounts (email + password, Continue with Google) and the `super_admin` role. The tabs never need an account.
+Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate **Agent Console** at `/agents` is for the `super_admin` role only. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and, in Phase 2 (postponed), **Supabase Auth** for optional accounts (Continue with Google only) and the `super_admin` role. The tabs never need an account. Phase 1, the three tabs, is what ships now: see `docs/10-build-plan.md`.
 
 ## Start here
 - `docs/08-decisions.md`: the owner's decisions. **They override everything else**; later rounds override earlier ones (the "Third round" table, on accounts, is the latest).
@@ -25,7 +25,7 @@ Fourteen project subagents live in `.claude/agents/`. Each one preloads its skil
 | `ux-designer-apple-hig` | **Wren** | `sonnet` | Flows, interaction and accessibility to Apple HIG standards; leads design |
 | `content-writer` | **Clover** | `sonnet` | Original, family-friendly answers, fortunes, quests and backup lists |
 | `agent-console-engineer` | **Otto** | `opus` | Claude API calls and GitHub commits from Netlify Functions |
-| `supabase-auth-engineer` | **Iris** | `opus` | Optional accounts with Supabase Auth and Google sign-in, `profiles` + row level security, the token + `super_admin` check in functions |
+| `supabase-auth-engineer` | **Iris** | `opus` | Phase 2: optional Google accounts with Supabase Auth, `profiles` + row level security, the token + `super_admin` check in functions |
 | `netlify-engineer` | **Nell** | `sonnet` | Netlify config, Functions settings, env vars, headers, deploys; leads deploy |
 | `security-engineer` | **Rook** | `opus` | Threat models, security tests and reviews; signs off the console |
 | `qa-engineer` | **Tess** | `sonnet` | Tests, accessibility checks and release checks; leads test |
@@ -38,7 +38,7 @@ Fourteen project subagents live in `.claude/agents/`. Each one preloads its skil
 - Questions about money, security, privacy or big visible changes go to the owner, with options and a recommendation.
 
 ## Always
-- Exactly three tabs. They never call Claude, **never need an account** (signing in adds nothing to them, and they keep working if Supabase is down), and send no email (no Gmail API). The only email the app causes is Supabase Auth's own sign-up confirmation and password-reset mail.
+- Exactly three tabs. They never call Claude, **never need an account** (signing in adds nothing to them, and they keep working if Supabase is down), and send no email (no Gmail API). Sign-in (Phase 2) is Google-only, so the app sends no auth emails either.
 - Calendar reminders are a **plain "Add to Google Calendar" link** (no Calendar API).
 - Quest progress is saved **on the device only**, even when signed in. **Globe questions are never stored**, not even on the device.
 - "For entertainment only" appears wherever fortunes and answers appear. Default content is family-friendly; grown-up mode is opt-in only.

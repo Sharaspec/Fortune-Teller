@@ -8,7 +8,11 @@ function serviceWorker(): Plugin {
     name: "lld-service-worker",
     apply: "build",
     generateBundle(_opts, bundle) {
-      const files = Object.keys(bundle).filter((f) => !f.endsWith(".map") && f !== "sw.js");
+      const files = Object.keys(bundle).filter((f) => {
+        const item = bundle[f];
+        if (f.endsWith(".map") || f === "sw.js") return false;
+        return !(item.type === "chunk" && item.code.trim().length === 0); // empty page chunks are never emitted
+      });
       const pages = ["/", "/how-it-works/", "/resources/", "/manifest.webmanifest", "/icons/icon.svg", "/icons/icon-192.png", "/icons/apple-touch-icon.png"];
       const list = [...pages, ...files.map((f) => "/" + f.replace(/(^|\/)index\.html$/, "$1"))]
         .filter((v, i, a) => a.indexOf(v) === i && !v.endsWith(".html"));

@@ -108,6 +108,9 @@ These are final and override anything above. The Second-round decisions were re-
 | Delete account | **In-app "Delete my account" button** in Settings, done by a database function for the signed-in user only (still no secret key). The privacy note says what we store (Google email and name, role) and how to delete it |
 | Admin MFA | **Not now** (recorded risk: the super_admin account is protected by Google sign-in only) |
 | Supabase pausing | **Accepted.** If the free project pauses after inactivity, login stops (the tabs keep working) and the owner restores it in the dashboard |
+| Stardust Globe visual | **A real snow globe** centred in the tab: clear glass dome with highlights, a little scene inside, a pedestal with a "Stardust Globe" plate. Stardust swirls only inside the dome and settles; the answer and advice appear **inside** the globe on a frosted disc. Not a Magic 8 Ball (owner, mid-build) |
+| Fortune Cookie visual | **A real cookie that breaks open**; slip front = fortune/advice, back = fun fact + lucky number (owner, mid-build) |
+| Scope for the graded demo | **Phase 1 only:** the three tabs, the APIs and `/api/quests`, How it works and Resources pages, PWA and offline, tests, README. **Phase 2 (Agents page, Google sign-in, `profiles`, super_admin gate, Approve) is postponed** and is not in the build (owner, 2026-12-15). See [10-build-plan.md](10-build-plan.md) |
 
 **Superseded by the Third round:** decision 19 (email + password admin login), the "Supabase only for login, one super admin, added later" line in the Second round's Architecture row, and the single-admin "sign-ups off" design in doc 05 §5.6.
 
