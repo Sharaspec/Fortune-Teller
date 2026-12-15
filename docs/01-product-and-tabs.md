@@ -1,5 +1,7 @@
 # 1. Product and tab design
 
+> Owner decisions in [08-decisions.md](08-decisions.md) override anything below: family mode with an opt-in grown-up mode, cozy pastel look, English only.
+
 **Lucky Little Day** is a small, playful daily app with three tabs in a bottom tab bar. People open it for a moment of delight and one small push forward. There are no accounts, no email and no AI calls in the public tabs. Everything a visitor does is stored on their own device.
 
 > **Entertainment only.** Every screen with a fortune, globe answer or prediction must say so. The plan is a short line under each reveal ("Just for fun, not real advice") plus a fuller note on the About screen. Our own lists must never predict health, money, legal outcomes, relationships ending or death.
@@ -49,7 +51,7 @@
 **Flow.** Tap the cookie, and it cracks into two halves with a crumb burst. A paper slip slides out.
 - **Front of the slip:** a fortune from our original list.
 - **Back of the slip** (tap "Flip" or swipe): a **fun fact** from the Useless Facts API, or our backup list.
-- Optional "lucky little number" (1–99) on the front, for charm.
+- A "lucky little number" (1–99) on the front, labeled for fun (owner decision).
 
 **Write your own fortune.** A small composer (max ~140 characters) shows the user's text on a slip in the same style. **Share** uses the Web Share API (`navigator.share({ text, url })`), with a "Copy" fallback for browsers without it. Nothing goes to our server.
 - Share text plus the app URL only. Do **not** put user-written text in a URL query string that our site renders, because that would let anyone show arbitrary text on our domain.
@@ -79,7 +81,7 @@ We sampled 40 live responses from `GET /api/v2/facts/random?language=en` on 2026
 
 The backup list (60–100 facts) is written and checked by us, each with a source link stored in the JSON (not necessarily shown).
 
-> Open question: is a labeled, filtered "unverified" fact acceptable, or should the app show **only** pre-reviewed facts? (See [07-open-questions.md](07-open-questions.md).)
+> **Decided:** filtered and labeled API facts, with checked backup facts as the fallback ([08-decisions.md](08-decisions.md)). The filter stays this strict in grown-up mode too.
 
 ---
 
@@ -105,7 +107,7 @@ https://calendar.google.com/calendar/render?action=TEMPLATE
 - Use **local time without `Z`** plus `ctz=` set from `Intl.DateTimeFormat().resolvedOptions().timeZone`, so "9:00" means 9:00 where the user lives.
 - Let the user pick the time (default 9:00) before building the link.
 - `recur=RRULE:…` is widely used and documented by third parties ([UMich guide](https://teamdynamix.umich.edu/TDClient/210/DepressionCenter/KB/Article/13454/How-to-Create-Add-to-Calendar-Links), [Calen guide](https://www.calen.events/blog/add-to-calendar-link-guide)), but **Google does not officially document it**. Test it on a real account before launch. If it stops working, the link still creates a one-time event that the user can set to repeat.
-- Optional extra: offer a downloadable `.ics` file (generated in the browser) for Apple Calendar and Outlook users.
+- Also offer a downloadable `.ics` file (generated in the browser, `RRULE:FREQ=DAILY`) for Apple Calendar and Outlook users (owner decision).
 
 ### Random quick quests
 - Source: Bored API (via our Netlify Function, see [02-apis.md](02-apis.md)), **filtered to things that really take minutes**:
@@ -125,7 +127,7 @@ https://calendar.google.com/calendar/render?action=TEMPLATE
 - A short list (we suggest a **maximum of 7**) of habit names the user creates.
 - Completion is stored per local date: `habits:log:YYYY-MM-DD → { habitId: "done" | "skipped" }`. "Reset" just means a new date key, so nothing has to run at midnight.
 - When the app becomes visible again (`visibilitychange`), check whether the local date changed and re-render.
-- Optional gentle stat: "4 of the last 7 days", which never resets to zero.
+- Gentle stat (owner decision): "4 of the last 7 days", which never resets to zero. No streaks.
 
 ### Done and skip, saved on the device
 - Every card has **Done** and **Skip**, each with an **Undo** toast for 5 seconds.
@@ -142,6 +144,8 @@ Checked on 2026-12-15 (web search plus a US App Store search through the iTunes 
 |---|---|---|
 | **Lucky Little Day** | **No app** with this name on the US App Store. The phrase is used as a **song or album title** by several artists in 2026 (e.g. oofforoom on [Spotify](https://open.spotify.com/track/3BaaqVvUGkhotMpfoiJD0W), Lucy's World on [Apple Music](https://music.apple.com/us/album/lucky-little-day-single/1895454956), plimate and naraewave on Amazon Music) and on a t-shirt template. | Low for a free web app, but not unique. Search for the web name and domain will be crowded by songs. |
 | **Stardust Globe** | **No web results and no App Store app** with that name. Nearby: "STARDUST 3D: Galaxy Simulator" (different product). | Low. |
+
+**Owner decision:** keep both names, with no trademark search for now ([08-decisions.md](08-decisions.md)).
 
 **Not checked:** the trademark registers (USPTO TESS/EUIPO) and domain availability, because those services were not reachable from our research environment. Do a trademark knockout search before any commercial launch or app-store listing.
 

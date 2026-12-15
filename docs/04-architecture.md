@@ -144,7 +144,8 @@ The Netlify docs describe the **Functions** scope as the way to "securely provid
 ## 4.7 Deploys
 
 - Connect the GitHub repo to Netlify with **continuous deployment from `main`**. Any commit to `main`, including an approved agent change, triggers a new production deploy. No build hook is needed.
-- Deploy Previews for branches and PRs come for free. Consider letting agents commit to an `agent/*` branch, then promoting it after checking the preview (see open questions).
+- Deploy Previews for PRs come for free. **Owner decision:** approved agent changes go to an `agent/*` branch with a PR and a Deploy Preview first, and reach `main` only when you click Promote (see [05-agent-console.md](05-agent-console.md) and [08-decisions.md](08-decisions.md)).
+- **Hosting (owner decision):** Netlify **Free** plan, free `*.netlify.app` address, no analytics.
 - Netlify keeps old deploys, so **instant rollback** is available if an approved change breaks something.
 
 ## Sources

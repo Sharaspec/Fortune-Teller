@@ -77,7 +77,9 @@ The agent has three **client-side tools**, each defined with `strict: true` and 
 - **Tool results are data, not instructions.** The system prompt says so explicitly. File contents may contain text written by others (e.g. API facts saved in JSON) that tries to redirect the agent.
 
 ### What the admin sees
-A proposal card: title, rationale, agent name, model, base commit, **a side-by-side diff per file** (computed server-side against `main`), a **risk badge** (green for content/docs, amber for UI code), the validation results, and two buttons: **Approve and commit** and **Reject**. Proposals expire after 24 h.
+A proposal card: title, rationale, agent name, model, base commit, **a side-by-side diff per file** (computed server-side against `main`), a **risk badge** (green for content/docs, amber for UI code), the validation results, and two buttons: **Approve** and **Reject**. Proposals expire after 24 h.
+
+> **Owner decision: preview first.** Approve commits to branch `agent/<proposalId>` and opens a PR; Netlify builds a Deploy Preview; a second click, **Promote**, squash-merges the PR to `main`. Full flow in [08-decisions.md](08-decisions.md). The steps below describe the commit itself, which now targets the `agent/*` branch instead of `main`.
 
 ### Approve flow (`POST /api/agents/proposals/:id/approve`)
 1. Kill switch → verify JWT **and** call Supabase `getUser()` (not just a local claims check), so a logged-out or revoked session cannot approve. Check `sub === ADMIN_USER_ID`.
@@ -125,7 +127,7 @@ src/agents-console/** # the console must not edit itself
 
 Use a **fine-grained personal access token**:
 - Resource owner: your account. **Repository access: Only select repositories → this one repo.**
-- Repository permissions: **Contents: Read and write** (required by "Create or update file contents" and the Git Data endpoints), **Metadata: Read** (added automatically). **Nothing else**, and in particular **not Workflows**: GitHub requires Workflows (write) to change `.github/workflows`, so without it those edits fail even if our allow-list had a bug.
+- Repository permissions: **Contents: Read and write** (required by "Create or update file contents" and the Git Data endpoints), **Pull requests: Read and write** (needed for the preview-first flow), **Metadata: Read** (added automatically). **Nothing else**, and in particular **not Workflows**: GitHub requires Workflows (write) to change `.github/workflows`, so without it those edits fail even if our allow-list had a bug.
 - **Expiration: 90 days or less.** Add a calendar reminder to rotate it.
 - Store it only in Netlify as `GITHUB_TOKEN` (Functions scope, marked secret).
 - Send the header `X-GitHub-Api-Version`. The docs currently show `2026-03-10`; pin the version you test with.
@@ -137,7 +139,7 @@ Use a **fine-grained personal access token**:
 ## 5.6 Login: one super admin with Supabase (later step)
 
 1. Create a Supabase project. In **Authentication → Sign In / Providers**, turn **off "Allow new users to sign up"**. Create the single admin user by hand in the dashboard. Optionally add a [Before User Created hook](https://supabase.com/docs/guides/auth/auth-hooks/before-user-created-hook) that rejects everyone as a second lock.
-2. Prefer **email and password plus TOTP MFA** (no email needed for each login). Magic links would work but rely on email delivery.
+2. **Owner decision: email and password only** (no MFA for now). Use a long, unique password and turn on leaked-password protection; the compensating controls are in [08-decisions.md](08-decisions.md). MFA can be added later.
 3. The `/agents` page uses `@supabase/supabase-js` with the **publishable key** (`sb_publishable_…`). Supabase is moving from `anon`/`service_role` to publishable/secret keys, and **the old keys work until the end of 2026** per the Supabase docs, so start with the new keys. The **secret key is never needed** for this design. If it ever is, it stays in Netlify env.
 4. The browser sends `Authorization: Bearer <access_token>` to `/api/agents/*`. Use a header, not cookies, which also avoids CSRF.
 5. Each function verifies the token with **`supabase.auth.getClaims(token)`**. For projects using asymmetric JWT signing keys (the default for new projects), it verifies the signature locally against the cached JWKS (`/.well-known/jwks.json`), which is fast. Then check `sub === ADMIN_USER_ID`, `exp`, `aud === "authenticated"`, and, if MFA is on, `aal === "aal2"`.
@@ -151,7 +153,7 @@ Use a **fine-grained personal access token**:
 |---|---|---|
 | Netlify `config.rateLimit` on each agent function | e.g. chat `windowLimit: 20, windowSize: 60, aggregateBy: ["ip","domain"]`. Max window is 180 s | Stops floods before any code runs (returns 429) |
 | Auth | Non-admin gets 401/403 before any Claude call | Strangers cannot spend credits at all |
-| Daily budget in Blobs | Per UTC day: messages ≤ `AGENT_DAILY_MESSAGE_LIMIT` (e.g. 200), jobs ≤ `AGENT_DAILY_JOB_LIMIT` (e.g. 20), estimated cost from `usage` tokens × price ≤ `AGENT_MAX_COST_USD_PER_DAY` | Caps damage from a stolen session or a looping agent |
+| Daily budget in Blobs | Per UTC day: messages ≤ `AGENT_DAILY_MESSAGE_LIMIT` (**200**), jobs ≤ `AGENT_DAILY_JOB_LIMIT` (**20**), estimated cost from `usage` tokens × price ≤ `AGENT_MAX_COST_USD_PER_DAY` (**$5**, owner decision) | Caps damage from a stolen session or a looping agent |
 | Per-request caps | `max_tokens`, max 25 tool iterations, max 10 files per proposal | Bounds a single runaway job |
 | Anthropic Console | Use a **dedicated workspace and key** for this app, with a monthly **spend limit** | Hard backstop outside our code |
 | Kill switch | `AGENT_CONSOLE_ENABLED=false` (takes effect on the next deploy or env change) | Emergency off |

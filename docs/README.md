@@ -14,9 +14,12 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 | 4 | [04-architecture.md](04-architecture.md) | Static Netlify site + Functions; stack; repo layout; Netlify limits; environment variables; deploys |
 | 5 | [05-agent-console.md](05-agent-console.md) | Agent list, chat, code proposals with Approve, path allow-list, GitHub token, Supabase admin login, rate limits, long jobs, threat model |
 | 6 | [06-testing-and-accessibility.md](06-testing-and-accessibility.md) | Tap alternative to shaking, reduced motion, screen reader announcements, unit/e2e/a11y test plan |
-| 7 | [07-open-questions.md](07-open-questions.md) | Decisions for the owner, each with a default |
+| 7 | [07-open-questions.md](07-open-questions.md) | Questions for the owner, each with a default (now answered) |
+| 8 | [08-decisions.md](08-decisions.md) | **Owner decisions.** These override earlier defaults |
 
 ## Key decisions at a glance
+
+Owner choices: filtered and labeled facts; family mode plus an opt-in grown-up mode; cozy pastel look; English only; lucky number, `.ics` download and gentle habit stats; preview-first approvals (PR + Deploy Preview, then Promote); agents may edit content, docs and UI; $5/day budget; Opus 5.5 default; `personality:` field; password-only admin login; fine-grained token; 15-minute jobs; Netlify Free on `*.netlify.app`. Details in [08-decisions.md](08-decisions.md).
 
 1. **The public tabs never call Claude, need no account and send no email.** All progress stays on the device (`localStorage`, per-local-date keys).
 2. **Entertainment only.** A disclaimer appears on every reveal and on the About screen. Globe answers and fortunes are **our own original lists**, with nothing from the Magic 8 Ball (name, look or stock answers).
@@ -24,7 +27,7 @@ Context for the team of expert agents that will build **Lucky Little Day**: an i
 4. **Every API has a bundled backup list**, a 4 s timeout, and silent fallback.
 5. **Useless Facts content is risky** (adult, false and garbled items were found live), so it runs through a filter, is labeled "not checked", and falls back to our checked facts.
 6. **PWA, not native.** The manifest, icons, HTTPS and service worker cover both platforms. iOS needs a "Share → Add to Home Screen" hint and a tap-triggered motion permission. Capacitor only if app-store presence or native reminders become goals.
-7. **Agent Console** (`/agents`): admin-only (one Supabase user, sign-ups off). Claude is called only from Functions, with keys in Functions-scoped env vars. Agents **propose**; a person **approves**; one atomic commit to GitHub triggers a Netlify deploy. A strict path allow-list keeps `netlify/**`, config, workflows, package files and `.claude/**` out of reach. Rate limits and spend caps come in layers. Chat streams within the **60 s** sync limit; bigger jobs run in **15-minute background functions** with progress in Netlify Blobs.
+7. **Agent Console** (`/agents`): admin-only (one Supabase user, sign-ups off). Claude is called only from Functions, with keys in Functions-scoped env vars. Agents **propose**; a person **approves** (one atomic commit to an `agent/*` branch with a PR and Deploy Preview) and then **promotes** it to `main`, which triggers the production deploy. A strict path allow-list keeps `netlify/**`, config, workflows, package files and `.claude/**` out of reach. Rate limits and spend caps come in layers. Chat streams within the **60 s** sync limit; bigger jobs run in **15-minute background functions** with progress in Netlify Blobs.
 8. **Until Supabase login exists, all agent endpoints are switched off** (`AGENT_CONSOLE_ENABLED=false`).
 9. **Accessibility:** shaking always has a tap or keyboard alternative (WCAG 2.5.4), reduced motion swaps animations for fades, and reveals are announced through a polite live region.
 

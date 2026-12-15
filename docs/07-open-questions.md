@@ -1,5 +1,7 @@
 # 7. Open questions for the owner
 
+> **Answered on 2026-12-15.** See [08-decisions.md](08-decisions.md) for the decisions, which override the defaults below.
+
 Each question has our **recommended default**, which the agent team will use unless you decide otherwise.
 
 ## Product and content
