@@ -63,3 +63,7 @@ The owner chose no MFA. To keep the console safe anyway:
 - Keep sessions short (e.g. 1-hour access tokens, which is Supabase's default JWT expiry), and **call `getUser()` on Approve and Promote** so signing out everywhere takes effect at once.
 - The **daily $5 cap and Anthropic Console spend limit** bound the damage if the password ever leaks.
 - MFA can be added later without redesign (the check becomes `aal === "aal2"`).
+
+## Pending owner confirmation
+
+**Grown-up mode vs. "all family-friendly".** Decision 2 above added an opt-in grown-up mode. The owner's later roster brief (2026-12-15) describes `content-writer`'s lists as "all family-friendly". Until the owner confirms, the agents treat **all content as family-friendly** and **grown-up mode is on hold**: no grown-up lists are written and no toggle is built.

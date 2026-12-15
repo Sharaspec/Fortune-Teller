@@ -165,7 +165,7 @@ No required role implements the app's screens. The designers specify them; `pwa-
 | `qa-accessibility-engineer` | `qa-engineer` (accessibility design moves to Wren) |
 | — | **new:** `agent-builder`, `software-architect` |
 
-The agent files themselves have not been rewritten yet. That is `agent-builder`'s first job.
+The agent files in `.claude/agents/` were rewritten to this roster on 2026-12-15: 13 files, one per agent. The six renamed or split draft agents were removed (they remain in git history).
 
 ## Sources
 - Apple, [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) (incl. [Materials](https://developer.apple.com/design/human-interface-guidelines/materials), [Accessibility](https://developer.apple.com/design/human-interface-guidelines/accessibility), [Tab bars](https://developer.apple.com/design/human-interface-guidelines/tab-bars))
