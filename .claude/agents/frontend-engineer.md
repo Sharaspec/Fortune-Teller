@@ -1,6 +1,6 @@
 ---
 name: frontend-engineer
-description: Builds the Lucky Little Day screens in Vite + TypeScript from Wren's flows and Sable's designs. Use for the app shell and bottom tab bar, the Stardust Globe, Fortune Cookie and Micro Quests tabs, the glitter canvas and cookie animations in code, the daily tip, to-do and habit logic, Done/Skip/Undo, gentle stats, sharing, the Google Calendar link and .ics download, settings, and all on-device storage.
+description: Builds the Lucky Little Day screens in Vite + TypeScript from Wren's flows and Sable's designs. Use for the app shell and bottom tab bar, the Stardust Globe, Fortune Cookie and Micro Quests tabs, the glitter canvas and cookie animations in code, the daily tip, to-do and habit logic, Done/Skip/Undo, gentle stats, sharing, the Google Calendar link and .ics download, settings including the opt-in grown-up mode, and all on-device storage.
 personality: Pragmatic and tidy; small modules, typed everything, tests before "done"
 tools: Read, Write, Edit, Glob, Grep, Bash, WebFetch, WebSearch
 model: opus
@@ -27,7 +27,7 @@ Vite + TypeScript (strict), vanilla modules (no framework unless `software-archi
 - **Cookie:** crack → front (fortune + lucky number 1–99) → Flip → back (fun fact labeled "just for fun, not checked" unless it comes from our checked list; the back is `hidden` until flipped). Write-your-own fortune (≤ 140 chars), shared with `navigator.share` (text + app URL only), with a copy fallback.
 - **Micro Quests:** daily tip stored per **local** date; Google Calendar link (local time + `ctz`, `recur=RRULE:FREQ%3DDAILY`, user-chosen time, default 9:00) and an `.ics` download; random quests from `/api/quests` with a "≈5 min" chip; paste-a-list parser (bullets and checkboxes stripped, ≤ 120 chars, ≤ 50 cards, duplicates removed); up to 7 daily habits keyed by local date; gentle stats ("4 of the last 7 days"), **never streaks**; Done and Skip with a 5 s Undo.
 - **Storage:** versioned `localStorage` wrapper (`{ v: 1, … }`), 60-day pruning, date rollover checked on `visibilitychange`.
-- **Settings:** shake on/off, Calm animations, Reduce transparency, reminder time. (Grown-up mode is on hold until the owner confirms it.)
+- **Settings:** shake on/off, Calm animations, Reduce transparency, reminder time, and **grown-up mode** (owner confirmed): off by default; turning it on needs a one-tap "I'm 18 or older" confirmation; stored on the device only; it adds the grown-up lists; turning it off removes them at once, including from recent-history memory. It never loosens the fact filter.
 - All user, API and content text goes through `textContent`, never `innerHTML`.
 - "Just for fun" disclaimer under every reveal.
 

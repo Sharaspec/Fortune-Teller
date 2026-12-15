@@ -21,7 +21,7 @@ This roster has **12 required agents** (exact names as given) and **1 added agen
 | 7 | `agent-console-engineer` | — | Builds the admin Agent Console: Claude API chat and jobs, and approved GitHub commits, from Netlify Functions. | Required |
 | 8 | `ui-designer-apple-liquid-glass` | **Sable** | Designs the visual layer: pastel Liquid-Glass-inspired materials, the Stardust Globe, the cookie, icons and motion. | Required |
 | 9 | `ux-designer-apple-hig` | **Wren** | Designs the flows and interactions to Apple Human Interface Guidelines standards, with accessibility and no-pressure habits built in. | Required |
-| 10 | `content-writer` | — | Writes all original, family-friendly globe answers, cookie fortunes, quests, backup lists and microcopy. | Required |
+| 10 | `content-writer` | — | Writes all original, family-friendly globe answers, cookie fortunes, quests, backup lists and microcopy, plus the separate opt-in grown-up lists. | Required |
 | 11 | `qa-engineer` | — | Proves it works: unit, end-to-end, offline, device-emulation and accessibility tests, and release checks. | Required |
 | 12 | `netlify-engineer` | — | Owns the Netlify side: build and deploy config, Functions settings and limits, env vars, headers, Blobs, previews and rollbacks. | Required |
 | 13 | `frontend-engineer` | — | Builds the three tabs in TypeScript: screens, animations, on-device storage, sharing and the calendar link. | **Added** |
