@@ -1,24 +1,54 @@
-# Lucky Little Day: house rules for Claude Code
+# Lucky Little Day: team guide and house rules
 
-A cozy-pastel, installable web app (PWA) on Netlify with three tabs (**Stardust Globe**, **Fortune Cookie**, **Micro Quests**) and an admin-only **Agent Console** at `/agents`.
+Lucky Little Day is a cozy-pastel, installable web app (PWA) on Netlify with **exactly three tabs**: **Stardust Globe**, **Fortune Cookie** and **Micro Quests**. A separate, admin-only **Agent Console** lives at `/agents`. The architecture is a static front end, Netlify Functions for the Claude and GitHub calls (plus a small cached proxy for the Bored API), and Supabase **only for login**, added in a later step.
 
 ## Start here
-- `docs/08-decisions.md`: the owner's decisions. **They override everything else.**
+- `docs/08-decisions.md`: the owner's decisions. **They override everything else**; the "Second round" table is final.
+- `docs/expert-roster.md`: the 13 agents, their jobs, the 31 skills and who shares them.
 - `docs/README.md`: index of the design docs (product, APIs, PWA, architecture, Agent Console, testing).
-- `docs/expert-roster.md`: who does what (13 agents, skills, phase leads). The agents are in `.claude/agents/`. Start multi-step work with `orchestrator`.
+
+## The team
+Thirteen project subagents live in `.claude/agents/`. Each one preloads its skills from `.claude/skills/<skill>/SKILL.md` through the `skills:` field.
+
+| Agent | Job |
+|---|---|
+| `orchestrator` | Runs the team: plans, starts the experts, routes handoffs, signs off |
+| `agent-builder` | The meta agent: builds and improves the agents and skills |
+| `software-architect` | System design and boundaries; leads the build phase |
+| `free-api-integrator` | Advice Slip, Useless Facts, Bored API: caching, filtering, backups |
+| `pwa-mobile-engineer` | Installability, offline mode, shake detection |
+| `frontend-engineer` | Builds the three tabs, storage, sharing, calendar link |
+| `ui-designer-apple-liquid-glass` (**Sable**) | Pastel Liquid-Glass-inspired visual design and motion |
+| `ux-designer-apple-hig` (**Wren**) | Flows, interaction and accessibility to Apple HIG standards; leads design |
+| `content-writer` | Original, family-friendly answers, fortunes, quests and backup lists |
+| `agent-console-engineer` | Claude API calls and GitHub commits from Netlify Functions |
+| `netlify-engineer` | Netlify config, Functions settings, env vars, headers, deploys; leads deploy |
+| `security-engineer` | Threat models, security tests and reviews; signs off the console |
+| `qa-engineer` | Tests, accessibility checks and release checks; leads test |
+
+## How the team works
+- **The orchestrator runs the experts, in parallel.** For any multi-step request, start with `orchestrator` (in a session, ask Claude to use it, or start Claude Code as it with `claude --agent orchestrator`). It splits the goal into waves and starts every independent expert in the same message, so they work at the same time. It never puts two experts on the same file in one wave.
+- **Agents hand work to each other through the orchestrator.** Experts do not have the `Agent` tool and never start or message each other. Each expert finishes with a **handoff note** (Done / Checks / Needs / Risks). The orchestrator reads it, starts whoever is needed next, and passes along the context.
+- **Phase leads:** design = Wren, build = `software-architect`, test = `qa-engineer`, deploy = `netlify-engineer`, running the Agent Console = `orchestrator`.
+- `security-engineer` reviews anything touching secrets, auth, Functions, CSP or the allow-list before it merges.
+- Questions about money, security, privacy or big visible changes go to the owner, with options and a recommendation.
 
 ## Always
-- The public tabs never call Claude, need no account, send no email, and keep progress on the device.
-- "For entertainment only" appears wherever fortunes and answers appear.
-- All globe answers and fortunes are **our own original writing**. Nothing from the Magic 8 Ball (name, look or answers).
+- Exactly three tabs. They never call Claude, need no account, and send no email (no Gmail API).
+- Calendar reminders are a **plain "Add to Google Calendar" link** (no Calendar API).
+- Quest progress is saved **on the device only**. **Globe questions are never stored**, not even on the device.
+- "For entertainment only" appears wherever fortunes and answers appear. Default content is family-friendly; grown-up mode is opt-in only.
+- All globe answers and fortunes are **our own original writing**. Nothing from the Magic 8 Ball (name, look or answers), and no Apple-only assets.
 - Every API call has a 4 s timeout and a bundled backup list. The user never sees an API error.
 - Render user, API and content text with `textContent`, never `innerHTML`.
 - Every animation has a reduced-motion version; shaking always has a tap alternative.
-- Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) live only in Netlify Functions-scoped environment variables. Never in code, tests, logs, commits or `VITE_` variables.
-- The Agent Console stays off (`AGENT_CONSOLE_ENABLED=false`) until Supabase login works and `security-engineer` signs off.
+- Secrets (`ANTHROPIC_API_KEY`, `GITHUB_TOKEN`) live only in Netlify Functions-scoped environment variables. The GitHub token is a fine-grained PAT for this repo only.
+- The Agent Console stays off (`AGENT_CONSOLE_ENABLED=false`) until Supabase login works and `security-engineer` signs off. When it is on, **Approve commits straight to `main`** and deploys at once; Netlify rollback is the undo.
+- Stay on the Netlify Free plan for now.
 
 ## Working style
 - Small, reviewable steps, each with passing tests (`npm test`, `npm run e2e -- --trace off`).
 - If a decision changes, update `docs/08-decisions.md` and the affected doc in the same change.
 - Never weaken or skip a test to get green.
-- Use the current official docs (MDN, Netlify, Supabase, GitHub, Claude API) instead of memory for APIs that change.
+- Use the current official docs (MDN, Netlify, Supabase, GitHub, Claude API, Claude Code) instead of memory for APIs that change.
+- Agent and skill files change only through `agent-builder` and developer pull requests (the Agent Console cannot edit `.claude/**`).

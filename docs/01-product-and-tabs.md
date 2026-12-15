@@ -42,7 +42,7 @@
 
 **Shake detection.** See [06-testing-and-accessibility.md](06-testing-and-accessibility.md) and [03-pwa-installability.md](03-pwa-installability.md). A visible **"Shake or tap"** button is always present, because shaking is optional and required for nobody (WCAG 2.5.4).
 
-**Privacy.** The question text never leaves the device. It is not sent to any API (Advice Slip gets no input from us) and not stored, unless we later add a "history" feature on the device.
+**Privacy.** The question text never leaves the device. It is not sent to any API (Advice Slip gets no input from us) and **never stored**, not even on the device (owner decision). The field clears after each reveal.
 
 ---
 

@@ -16,7 +16,7 @@ The owner answered the open questions from [07-open-questions.md](07-open-questi
 | 10 | Domain | **Free `*.netlify.app` address** | Doc 04 |
 | 11 | Privacy and disclaimer | Short "for entertainment only" notes plus a one-page privacy note (default kept) | Doc 01 |
 | 12 | Analytics | None (default kept) | Doc 04 |
-| 13 | Commit target | **Preview first.** Approve opens a PR on an `agent/*` branch; you check the Netlify Deploy Preview, then a second click (**Promote**) merges it to `main` | Doc 05 §5.3 |
+| 13 | Commit target | **Approve commits straight to `main`** (final decision, second round). No preview branch, no Promote step | Doc 05 §5.3 |
 | 14 | Branch protection | Not required. The preview flow works whether or not `main` is protected | Doc 05 |
 | 15 | Agent write scope | **Content, docs and UI code** (functions, config, workflows, packages and agent files are always blocked) | Doc 05 §5.4 |
 | 16 | Budget | **Standard**: per UTC day, 200 chat messages, 20 jobs, **$5 estimated spend**, plus a monthly spend limit you set in the Anthropic Console. Claude API calls are never free | Doc 05 §5.7 |
@@ -49,7 +49,10 @@ Starting tokens (the design agent may refine them, but must keep contrast ≥ 4.
 
 The Stardust Globe stays original: a glass dome on a rounded base with **pastel stardust** (lavender, peach and mint flecks).
 
-### Preview-first approval (decision 13)
+### ~~Preview-first approval (decision 13)~~: superseded
+
+> **Superseded on 2026-12-15:** Approve now commits straight to `main` (see "Second round" below). The flow below is kept for history only. The token no longer needs Pull requests permission.
+
 1. **Approve** (first click): re-check auth and allow-list, create branch `agent/<proposalId>` from `main`, make one commit with all files (Git Data API), then **open a pull request** to `main`. Netlify builds a **Deploy Preview** for every PR by default, at `https://deploy-preview-<PR number>--<site-name>.netlify.app`.
 2. The console shows the PR link and the preview link, and polls until the preview is ready (from the PR's commit status / checks, read-only).
 3. **Promote** (second click): auth again with `getUser()`, then merge the PR through the API (squash merge). Netlify deploys `main` to production.
@@ -60,10 +63,27 @@ The Stardust Globe stays original: a glass dome on a rounded base with **pastel 
 The owner chose no MFA. To keep the console safe anyway:
 - Use a **long, unique password** (a password manager, 16+ characters). Turn on Supabase's **leaked-password protection** and minimum password strength settings if the plan offers them.
 - **Sign-ups stay disabled.** Only the one admin user exists.
-- Keep sessions short (e.g. 1-hour access tokens, which is Supabase's default JWT expiry), and **call `getUser()` on Approve and Promote** so signing out everywhere takes effect at once.
+- Keep sessions short (e.g. 1-hour access tokens, which is Supabase's default JWT expiry), and **call `getUser()` on Approve** so signing out everywhere takes effect at once.
 - The **daily $5 cap and Anthropic Console spend limit** bound the damage if the password ever leaks.
 - MFA can be added later without redesign (the check becomes `aal === "aal2"`).
 
 ## Confirmed
 
 **Grown-up mode stays (owner, 2026-12-15).** The roster brief's "all family-friendly" describes the **default** lists. Grown-up mode remains an **opt-in** extra exactly as in decision 2: off by default, a separate list, never explicit, and the fact filter stays strict.
+
+## Second round of decisions (owner, 2026-12-15)
+
+These are final and override anything above.
+
+| Topic | Decision |
+|---|---|
+| Tabs | **Exactly three tabs**: Stardust Globe, Fortune Cookie, Micro Quests. No fourth tab; the Agent Console stays a separate page at `/agents` |
+| Email | **No Gmail API**, and no email of any kind from the app |
+| Calendar | **No Google Calendar API.** Only a **plain "Add to Google Calendar" link**. (The browser-generated `.ics` download chosen earlier uses no API and stays unless the owner says otherwise) |
+| Claude in the tabs | **No Claude calls from the three tabs.** Claude is called only from the Agent Console's Netlify Functions |
+| Quest progress | **Saved on the device only** (no server, no account, no sync) |
+| Globe questions | **Never stored**, not on the server and not on the device. The question field clears after each reveal |
+| Agent approvals | **Approve commits straight to `main`** (replaces the preview-first flow). One click, one atomic commit, production deploy; Netlify rollback is the undo |
+| Hosting | **Stay on the Netlify Free plan** for now |
+| GitHub access | **Fine-grained personal access token**, this repo only, **Contents: Read and write** + Metadata: Read, no Workflows, expiry ≤ 90 days |
+| Architecture | PWA on Netlify: static front end, Netlify Functions for the Claude and GitHub calls (plus the cached `/api/quests` proxy for the Bored API), Supabase only for login, added later |

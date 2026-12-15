@@ -80,7 +80,7 @@ The agent has three **client-side tools**, each defined with `strict: true` and 
 ### What the admin sees
 A proposal card: title, rationale, agent name, model, base commit, **a side-by-side diff per file** (computed server-side against `main`), a **risk badge** (green for content/docs, amber for UI code), the validation results, and two buttons: **Approve** and **Reject**. Proposals expire after 24 h.
 
-> **Owner decision: preview first.** Approve commits to branch `agent/<proposalId>` and opens a PR; Netlify builds a Deploy Preview; a second click, **Promote**, squash-merges the PR to `main`. Full flow in [08-decisions.md](08-decisions.md). The steps below describe the commit itself, which now targets the `agent/*` branch instead of `main`.
+> **Owner decision (final): Approve commits straight to `main`.** One click on Approve makes one atomic commit to `main`, and Netlify deploys it to production. There is no preview branch or second click. Because Approve goes live at once, the console shows a confirmation dialog that names the files and the risk badge, and amber (UI code) changes need the admin to tick "I checked the diff". Netlify's instant rollback is the undo.
 
 ### Approve flow (`POST /api/agents/proposals/:id/approve`)
 1. Kill switch → verify JWT **and** call Supabase `getUser()` (not just a local claims check), so a logged-out or revoked session cannot approve. Check `sub === ADMIN_USER_ID`.
@@ -128,11 +128,11 @@ src/agents-console/** # the console must not edit itself
 
 Use a **fine-grained personal access token**:
 - Resource owner: your account. **Repository access: Only select repositories → this one repo.**
-- Repository permissions: **Contents: Read and write** (required by "Create or update file contents" and the Git Data endpoints), **Pull requests: Read and write** (needed for the preview-first flow), **Metadata: Read** (added automatically). **Nothing else**, and in particular **not Workflows**: GitHub requires Workflows (write) to change `.github/workflows`, so without it those edits fail even if our allow-list had a bug.
+- Repository permissions: **Contents: Read and write** (required by "Create or update file contents" and the Git Data endpoints), **Metadata: Read** (added automatically). **Nothing else**, and in particular **not Workflows**: GitHub requires Workflows (write) to change `.github/workflows`, so without it those edits fail even if our allow-list had a bug.
 - **Expiration: 90 days or less.** Add a calendar reminder to rotate it.
 - Store it only in Netlify as `GITHUB_TOKEN` (Functions scope, marked secret).
 - Send the header `X-GitHub-Api-Version`. The docs currently show `2026-03-10`; pin the version you test with.
-- If `main` has branch protection that requires pull requests, direct commits will fail. Then either commit to an `agent/<proposal-id>` branch and open a PR, or relax protection for this token (see open questions).
+- **Owner decision:** Approve commits straight to `main`, so `main` must **not** require pull requests for this token. If branch protection is ever added, direct commits will fail and this design must be revisited.
 - **Later upgrade:** a GitHub App installed on only this repo gives short-lived (1-hour) installation tokens and a bot identity in the commit history. This is more secure than a long-lived PAT.
 
 ---
@@ -209,7 +209,7 @@ Blobs is eventually consistent by default, so counters can be slightly off under
 | Agent edits functions or config to steal keys | Deny-list on `netlify/**`, `netlify.toml`, `.github/**`, `.claude/**`, package files; token lacks Workflows permission |
 | Path tricks (`../`, encoded paths, symlinks) | Normalize first, then allow/deny; reject any non-plain path |
 | Double commit or race | Atomic status transition; `force: false` ref update; base-commit check |
-| Malicious UI change approved by mistake | Risk badge, full diff, Deploy Preview option, Netlify instant rollback, audit log |
+| Malicious UI change approved by mistake | Risk badge, full diff, confirmation dialog ("I checked the diff" for UI code), Netlify instant rollback, audit log |
 | XSS via content JSON | The UI renders all content with `textContent`; CSP has no inline scripts |
 
 ## Sources
