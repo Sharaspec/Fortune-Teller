@@ -1,0 +1,137 @@
+{
+ "_note": "Checked backup facts. Every fact has a sourceUrl. verifiedLive=false: the build session could not reach these hosts on 2026-12-15, so a person must open each source and confirm before launch (see docs/11-build-log.md).",
+ "facts": [
+  {
+   "id": "fact-0001",
+   "text": "Honey can stay edible for thousands of years when it is sealed well.",
+   "sourceUrl": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0002",
+   "text": "A day on Venus is longer than a year on Venus.",
+   "sourceUrl": "https://science.nasa.gov/venus/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0003",
+   "text": "The Eiffel Tower grows a few centimetres taller on hot summer days, because metal expands in the heat.",
+   "sourceUrl": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0004",
+   "text": "Sea otters sometimes hold paws while they rest so they don't drift apart.",
+   "sourceUrl": "https://www.montereybayaquarium.org/animals/animals-a-to-z/sea-otter",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0005",
+   "text": "Wombats leave cube-shaped droppings.",
+   "sourceUrl": "https://www.britannica.com/animal/wombat",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0006",
+   "text": "Hummingbirds can fly backwards.",
+   "sourceUrl": "https://www.britannica.com/animal/hummingbird",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0007",
+   "text": "Jupiter spins so fast that a day there lasts only about 10 hours.",
+   "sourceUrl": "https://science.nasa.gov/jupiter/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0008",
+   "text": "Sunlight takes about 8 minutes to travel from the Sun to Earth.",
+   "sourceUrl": "https://science.nasa.gov/sun/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0009",
+   "text": "Wild penguins live almost entirely in the Southern Hemisphere.",
+   "sourceUrl": "https://www.britannica.com/animal/penguin",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0010",
+   "text": "A lightning bolt can heat the air around it to about five times hotter than the surface of the Sun.",
+   "sourceUrl": "https://www.weather.gov/safety/lightning-temperature",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0011",
+   "text": "Olympus Mons on Mars is the largest volcano known in our solar system.",
+   "sourceUrl": "https://www.britannica.com/place/Olympus-Mons",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0012",
+   "text": "The Pacific is the largest and deepest of Earth's oceans.",
+   "sourceUrl": "https://www.britannica.com/place/Pacific-Ocean",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0013",
+   "text": "Neptune's moon Triton orbits backwards, opposite to the way Neptune spins.",
+   "sourceUrl": "https://science.nasa.gov/neptune/moons/triton/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0014",
+   "text": "A giraffe's long neck has seven bones, the same number as a human neck.",
+   "sourceUrl": "https://www.britannica.com/animal/giraffe",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0015",
+   "text": "Honeybees share directions to flowers with a little waggle dance.",
+   "sourceUrl": "https://www.britannica.com/animal/honeybee",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0016",
+   "text": "An octopus has three hearts.",
+   "sourceUrl": "https://www.britannica.com/animal/octopus-mollusk",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0017",
+   "text": "A group of flamingos can be called a flamboyance.",
+   "sourceUrl": "https://www.merriam-webster.com/dictionary/flamboyance",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0018",
+   "text": "Saturn's rings are made mostly of chunks of ice, some as small as dust and some as big as houses.",
+   "sourceUrl": "https://science.nasa.gov/saturn/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0019",
+   "text": "Butterflies taste with sensors on their feet.",
+   "sourceUrl": "https://www.britannica.com/animal/butterfly-insect",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0020",
+   "text": "Footprints left on the Moon can last for a very long time, because there is no wind to blow them away.",
+   "sourceUrl": "https://science.nasa.gov/moon/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0021",
+   "text": "Mars looks red because of rusty iron in its dust and rocks.",
+   "sourceUrl": "https://science.nasa.gov/mars/facts/",
+   "verifiedLive": false
+  },
+  {
+   "id": "fact-0022",
+   "text": "Koalas have fingerprints that look very much like human fingerprints.",
+   "sourceUrl": "https://www.britannica.com/animal/koala",
+   "verifiedLive": false
+  }
+ ]
+}

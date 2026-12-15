@@ -1,0 +1,312 @@
+[
+ {
+  "id": "globe-0001",
+  "mood": "yes",
+  "text": "The stars are giggling: yes."
+ },
+ {
+  "id": "globe-0002",
+  "mood": "yes",
+  "text": "A tiny yes is tiptoeing toward you."
+ },
+ {
+  "id": "globe-0003",
+  "mood": "yes",
+  "text": "The stardust spells it out: go for it."
+ },
+ {
+  "id": "globe-0004",
+  "mood": "yes",
+  "text": "Yes, with sprinkles on top."
+ },
+ {
+  "id": "globe-0005",
+  "mood": "yes",
+  "text": "Every sparkle in here is nodding."
+ },
+ {
+  "id": "globe-0006",
+  "mood": "yes",
+  "text": "The glitter landed in a heart shape. That's a yes."
+ },
+ {
+  "id": "globe-0007",
+  "mood": "yes",
+  "text": "Absolutely, and bring a friend."
+ },
+ {
+  "id": "globe-0008",
+  "mood": "yes",
+  "text": "The snowflakes voted. Yes won by a landslide."
+ },
+ {
+  "id": "globe-0009",
+  "mood": "yes",
+  "text": "Yes. Wear your comfy socks for it."
+ },
+ {
+  "id": "globe-0010",
+  "mood": "yes",
+  "text": "The little moon in here just winked: yes."
+ },
+ {
+  "id": "globe-0011",
+  "mood": "yes",
+  "text": "A warm yes, like toast on a cold day."
+ },
+ {
+  "id": "globe-0012",
+  "mood": "yes",
+  "text": "The globe hums a happy tune. Yes."
+ },
+ {
+  "id": "globe-0013",
+  "mood": "yes",
+  "text": "Yes, and it's been waiting for you to ask."
+ },
+ {
+  "id": "globe-0014",
+  "mood": "yes",
+  "text": "Green lights all the way down the sparkle road."
+ },
+ {
+  "id": "globe-0015",
+  "mood": "yes",
+  "text": "The stardust did a cartwheel. Yes."
+ },
+ {
+  "id": "globe-0016",
+  "mood": "yes",
+  "text": "Yes, gently and on purpose."
+ },
+ {
+  "id": "globe-0017",
+  "mood": "yes",
+  "text": "The tiny tree in here lit up. That means yes."
+ },
+ {
+  "id": "globe-0018",
+  "mood": "yes",
+  "text": "Yes. Start small and start today."
+ },
+ {
+  "id": "globe-0019",
+  "mood": "yes",
+  "text": "The answer is sparkly and it says yes."
+ },
+ {
+  "id": "globe-0020",
+  "mood": "yes",
+  "text": "Big yes energy in this little dome."
+ },
+ {
+  "id": "globe-0021",
+  "mood": "yes",
+  "text": "Yes, the glitter is sure of it."
+ },
+ {
+  "id": "globe-0022",
+  "mood": "yes",
+  "text": "Pack your courage. The answer is yes."
+ },
+ {
+  "id": "globe-0023",
+  "mood": "maybe",
+  "text": "Ask again after a snack."
+ },
+ {
+  "id": "globe-0024",
+  "mood": "maybe",
+  "text": "The glitter is still deciding. So can you."
+ },
+ {
+  "id": "globe-0025",
+  "mood": "maybe",
+  "text": "Half the sparkles say yes. The other half are napping."
+ },
+ {
+  "id": "globe-0026",
+  "mood": "maybe",
+  "text": "Swirl it around once more in your head."
+ },
+ {
+  "id": "globe-0027",
+  "mood": "maybe",
+  "text": "The snow is still settling. Give it a moment."
+ },
+ {
+  "id": "globe-0028",
+  "mood": "maybe",
+  "text": "Maybe. Flip a coin and notice which side you hope for."
+ },
+ {
+  "id": "globe-0029",
+  "mood": "maybe",
+  "text": "The stardust shrugged. It happens."
+ },
+ {
+  "id": "globe-0030",
+  "mood": "maybe",
+  "text": "It could go either way, like a cat at a door."
+ },
+ {
+  "id": "globe-0031",
+  "mood": "maybe",
+  "text": "The globe needs a little more sunshine to decide."
+ },
+ {
+  "id": "globe-0032",
+  "mood": "maybe",
+  "text": "Possibly. Ask a friend what they think."
+ },
+ {
+  "id": "globe-0033",
+  "mood": "maybe",
+  "text": "The sparkles are holding a meeting about it."
+ },
+ {
+  "id": "globe-0034",
+  "mood": "maybe",
+  "text": "Somewhere between yes and hmm."
+ },
+ {
+  "id": "globe-0035",
+  "mood": "maybe",
+  "text": "Try it the small way first and see."
+ },
+ {
+  "id": "globe-0036",
+  "mood": "maybe",
+  "text": "The answer is wrapped. Unwrap it slowly."
+ },
+ {
+  "id": "globe-0037",
+  "mood": "maybe",
+  "text": "Not sure yet. Sleep on it and peek tomorrow."
+ },
+ {
+  "id": "globe-0038",
+  "mood": "maybe",
+  "text": "The tiny moon is thinking with its whole face."
+ },
+ {
+  "id": "globe-0039",
+  "mood": "maybe",
+  "text": "A soft maybe, the kind that leans toward yes."
+ },
+ {
+  "id": "globe-0040",
+  "mood": "maybe",
+  "text": "Write it down. The answer may appear on paper."
+ },
+ {
+  "id": "globe-0041",
+  "mood": "maybe",
+  "text": "The globe says: depends on the weather inside you."
+ },
+ {
+  "id": "globe-0042",
+  "mood": "maybe",
+  "text": "Maybe. Curiosity will help you find out."
+ },
+ {
+  "id": "globe-0043",
+  "mood": "notNow",
+  "text": "The stardust says: not today, maybe Tuesday."
+ },
+ {
+  "id": "globe-0044",
+  "mood": "notNow",
+  "text": "Let this one rest. A better door is warming up."
+ },
+ {
+  "id": "globe-0045",
+  "mood": "notNow",
+  "text": "The globe suggests a cup of tea first."
+ },
+ {
+  "id": "globe-0046",
+  "mood": "notNow",
+  "text": "Not right now. The timing wants a little nap."
+ },
+ {
+  "id": "globe-0047",
+  "mood": "notNow",
+  "text": "The snow says: wait for a clearer morning."
+ },
+ {
+  "id": "globe-0048",
+  "mood": "notNow",
+  "text": "Hold that thought and go stretch your legs."
+ },
+ {
+  "id": "globe-0049",
+  "mood": "notNow",
+  "text": "Not this time. Something cozier is on its way."
+ },
+ {
+  "id": "globe-0050",
+  "mood": "notNow",
+  "text": "The sparkles politely decline. Try a new question."
+ },
+ {
+  "id": "globe-0051",
+  "mood": "notNow",
+  "text": "Pause here. Good things like a slow start."
+ },
+ {
+  "id": "globe-0052",
+  "mood": "notNow",
+  "text": "Not yet. Let the glitter settle a while longer."
+ },
+ {
+  "id": "globe-0053",
+  "mood": "notNow",
+  "text": "Today, the answer is a gentle no."
+ },
+ {
+  "id": "globe-0054",
+  "mood": "notNow",
+  "text": "The tiny tree in here says: plant it later."
+ },
+ {
+  "id": "globe-0055",
+  "mood": "notNow",
+  "text": "The globe recommends a different path, with fewer puddles."
+ },
+ {
+  "id": "globe-0056",
+  "mood": "notNow",
+  "text": "Let it go for now. It might come back sparkly."
+ },
+ {
+  "id": "globe-0057",
+  "mood": "notNow",
+  "text": "Not quite. Ask again when the kettle is on."
+ },
+ {
+  "id": "globe-0058",
+  "mood": "notNow",
+  "text": "A kind no, with a blanket and a book."
+ },
+ {
+  "id": "globe-0059",
+  "mood": "notNow",
+  "text": "The stardust is shaking its head, very softly."
+ },
+ {
+  "id": "globe-0060",
+  "mood": "notNow",
+  "text": "Leave this for another day. You'll know when."
+ },
+ {
+  "id": "globe-0061",
+  "mood": "notNow",
+  "text": "Not the right moment. The right one will wave."
+ },
+ {
+  "id": "globe-0062",
+  "mood": "notNow",
+  "text": "The glitter says: rest first, decide later."
+ }
+]

@@ -1,7 +1,9 @@
 node_modules/
 dist/
+dist-e2e/
 .netlify/
+netlify/functions/_generated/
 test-results/
 playwright-report/
 .env
-.env.*
+.env.local

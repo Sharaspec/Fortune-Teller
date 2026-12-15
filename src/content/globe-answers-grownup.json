@@ -1,0 +1,77 @@
+[
+ {
+  "id": "globe-gu-0001",
+  "mood": "yes",
+  "text": "Yes, but answer your emails first."
+ },
+ {
+  "id": "globe-gu-0002",
+  "mood": "yes",
+  "text": "The glitter says yes. Your calendar says good luck."
+ },
+ {
+  "id": "globe-gu-0003",
+  "mood": "maybe",
+  "text": "Maybe. Ask again after coffee number two."
+ },
+ {
+  "id": "globe-gu-0004",
+  "mood": "notNow",
+  "text": "Not today. Today is a pajamas-and-leftovers day."
+ },
+ {
+  "id": "globe-gu-0005",
+  "mood": "yes",
+  "text": "Yes, and nobody needs to know you planned it on a napkin."
+ },
+ {
+  "id": "globe-gu-0006",
+  "mood": "maybe",
+  "text": "The stardust is unbothered. You can be too."
+ },
+ {
+  "id": "globe-gu-0007",
+  "mood": "maybe",
+  "text": "Probably. Your group chat will have opinions."
+ },
+ {
+  "id": "globe-gu-0008",
+  "mood": "notNow",
+  "text": "Not now. Even sparkles need a lunch break."
+ },
+ {
+  "id": "globe-gu-0009",
+  "mood": "yes",
+  "text": "Yes. Pretend you planned it this way all along."
+ },
+ {
+  "id": "globe-gu-0010",
+  "mood": "maybe",
+  "text": "Hmm. Sleep on it, ideally for nine hours."
+ },
+ {
+  "id": "globe-gu-0011",
+  "mood": "yes",
+  "text": "The globe says yes, in a quietly confident voice."
+ },
+ {
+  "id": "globe-gu-0012",
+  "mood": "maybe",
+  "text": "Maybe. Read the fine print, then read it again."
+ },
+ {
+  "id": "globe-gu-0013",
+  "mood": "notNow",
+  "text": "Absolutely not before you've had breakfast."
+ },
+ {
+  "id": "globe-gu-0014",
+  "mood": "yes",
+  "text": "Yes, and you're allowed to celebrate with cake."
+ },
+ {
+  "id": "globe-gu-0015",
+  "mood": "maybe",
+  "text": "Ask again after the meeting that should have been a message."
+ }
+]
