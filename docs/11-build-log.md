@@ -100,3 +100,4 @@ The owner asked for a darker, warmer, more human look, with a title screen first
 - Moonlit snow globe; the cookie redrawn as a folded crescent.
 - A live Advice Slip line ("...your boss is a psychopath") got past the advice filter during the screenshot check; the filter now blocks insults, slurs about mental health, swearing and similar words, with unit tests.
 - Checks: typecheck, 17 unit tests, content check, build + dist secret scan (0), 39/39 e2e including axe on the dark theme.
+- Follow-up (owner): titles centered on every tab; laptop and desktop layouts now fill the screen (sunrise welcome with rituals side by side; globe beside the question; cookie beside "Write your own fortune"; quests in three columns under the tip); Today's tip became a taped paper note. Phones unchanged. Checks: 17 unit tests, 39/39 e2e.

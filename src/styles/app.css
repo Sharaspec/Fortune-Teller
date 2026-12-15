@@ -258,3 +258,63 @@ input::placeholder, textarea::placeholder { color: #A898B5; }
   .snowglobe { width: min(360px, max(240px, calc((100dvh - 320px) * 0.83))); }
   .cookie-button { width: 380px; }
 }
+
+/* ---------- Today's tip: a little paper note taped to the page ---------- */
+.tip-card { position: relative; background: linear-gradient(180deg, #FFF7E8, #FBEBD2); color: var(--paper-ink); border: 1px solid #EBD3B2; border-radius: 6px;
+  transform: rotate(-0.6deg); box-shadow: 0 14px 30px rgba(5, 2, 14, 0.5); padding-top: 22px; }
+.tip-card::before { content: ""; position: absolute; top: -10px; left: 50%; width: 92px; height: 22px; translate: -50% 0; rotate: 2deg;
+  background: rgba(242, 182, 87, 0.55); border-radius: 3px; box-shadow: 0 1px 3px rgba(5, 2, 14, 0.25); }
+.tip-card .card-kicker { color: #9A4A22; }
+.tip-card .tip-text { color: var(--paper-ink); }
+.tip-card .hint { color: #5E4652; }
+.tip-card .btn-link-cal { background: transparent; border-color: rgba(122, 58, 24, 0.45); color: #7A3A18; }
+.tip-card .btn-link-cal:hover { background: rgba(122, 58, 24, 0.08); }
+.tip-card :focus-visible { outline-color: #7A3A18; }
+.calm .tip-card { transform: none; }
+
+/* ---------- Laptops and desktops: use the whole screen ---------- */
+@media (min-width: 960px) {
+  .header-row, .tab-bar { max-width: 1180px; }
+  .tab-bar a { font-size: 0.92rem; min-height: 46px; }
+  main { max-width: 1180px; padding: 10px 32px 32px; }
+  .tab-panel { display: grid; column-gap: 56px; align-items: start; }
+  .tab-panel > .tab-head { grid-area: head; margin-top: 26px; }
+  .tab-panel > .tab-intro { grid-area: intro; }
+  .tab-title { font-size: 3rem; }
+
+  /* Welcome: a wide sunrise and the three rituals side by side */
+  .sunrise { min-height: calc(100dvh - 330px); max-height: 640px; }
+  .sun { width: 26%; max-width: 300px; }
+  .hero-text { padding-top: 7vh; }
+  .greeting { font-size: 1.4rem; }
+  .hero-title { font-size: clamp(4rem, 7vw, 5.6rem); }
+  .hero-sub { font-size: 1.2rem; max-width: 36ch; }
+  .rituals { grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+  .ritual { padding: 20px 22px; }
+
+  /* Stardust Globe: question on the left, a big globe on the right */
+  #panel-globe:not([hidden]) { grid-template-columns: minmax(320px, 1fr) minmax(360px, 1.1fr); grid-template-areas: "head globe" "intro globe" "ask globe" ". globe"; min-height: calc(100dvh - 190px); align-content: center; }
+  #panel-globe > .ask-row { grid-area: ask; }
+  #panel-globe > .globe-stage { grid-area: globe; align-self: center; margin-top: 18px; }
+  #panel-globe .tab-intro { max-width: 40ch; }
+  .snowglobe { width: min(470px, max(280px, calc((100dvh - 250px) * 0.83))); }
+
+  /* Fortune Cookie: the cookie on the left, write your own on the right */
+  #panel-cookie:not([hidden]) { grid-template-columns: 1.25fr 1fr; grid-template-areas: "head head" "intro intro" "stage own" "actions own" "status own"; }
+  #panel-cookie > .cookie-stage { grid-area: stage; min-height: 360px; }
+  #panel-cookie > .cookie-actions { grid-area: actions; }
+  #panel-cookie > .status-line { grid-area: status; }
+  #panel-cookie > .own-fortune { grid-area: own; margin-top: 10px; align-self: start; }
+  .cookie-button { width: min(460px, 100%); }
+  .slip { width: min(380px, 90%); margin-top: -84px; }
+
+  /* Micro Quests: the tip note on top, then three columns */
+  #panel-quests:not([hidden]) { grid-template-columns: repeat(3, 1fr); column-gap: 22px; grid-template-areas: "head head head" "intro intro intro" "tip tip tip" "quick list habits"; }
+  #panel-quests > .tip-card { grid-area: tip; max-width: 760px; width: 100%; justify-self: center; margin: 8px 0 22px; text-align: center; }
+  #panel-quests > [aria-labelledby="h-quick"] { grid-area: quick; margin: 0; }
+  #panel-quests > [aria-labelledby="h-mylist"] { grid-area: list; margin: 0; }
+  #panel-quests > [aria-labelledby="h-habits"] { grid-area: habits; margin: 0; }
+  .tip-text { font-size: 1.6rem; }
+  .tip-card::before { width: 120px; }
+  .item-actions { margin-left: auto; }
+}
